@@ -96,17 +96,15 @@ export default function DeckBuilderPage() {
 					</div>
 					<div className="Cards" style={{minHeight: '200px'}}>
 						{currentDeck.cards.map((card, index) => (
-							<div
+							<button
+								type="button"
 								key={`${card.id}-${index}`}
-								role="button"
-								tabIndex={0}
 								onClick={() => removeCardFromDeck(index)}
-								onKeyDown={(e) => e.key === 'Enter' && removeCardFromDeck(index)}
 								style={{cursor: 'pointer'}}
 								title="Click to remove"
 							>
 								<Card card={card} />
-							</div>
+							</button>
 						))}
 						{currentDeck.cards.length === 0 && (
 							<p style={{color: 'gray'}}>Click cards below to add them to your deck</p>
@@ -157,17 +155,15 @@ export default function DeckBuilderPage() {
 				<h2>Available Cards ({cards.length})</h2>
 				<div className="Cards Cards--grid">
 					{cards.map((card) => (
-						<div
+						<button
+							type="button"
 							key={card.name}
-							role="button"
-							tabIndex={0}
 							onClick={() => addCardToDeck({...card, id: uuid()})}
-							onKeyDown={(e) => e.key === 'Enter' && addCardToDeck({...card, id: uuid()})}
 							style={{cursor: 'pointer'}}
 							title="Click to add to deck"
 						>
 							<Card card={card} />
-						</div>
+						</button>
 					))}
 				</div>
 			</div>

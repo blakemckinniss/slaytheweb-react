@@ -69,20 +69,18 @@ export function CardChooser({
 		<article className="RewardsBox" ref={containerRef}>
 			<div className={`Cards ${hasUpgrades ? 'Cards--withUpgrades' : ''}`}>
 				{cards.map((card, index) => (
-					<div
+					<button
+						type="button"
 						key={card.id}
 						className={`CardBox ${selectedIndex === index ? 'is-selected' : ''} ${
 							hasUpgrades && selectedIndex === index ? 'is-flipped' : ''
 						}`}
 						data-id={card.id}
 						onClick={() => handleCardClick(index)}
-						onKeyDown={(e) => e.key === 'Enter' && handleCardClick(index)}
-						role="button"
-						tabIndex={0}
 					>
 						<Card card={card} gameState={gameState} />
 						{hasUpgrades && <Card card={createCard(card.name, true)} gameState={gameState} />}
-					</div>
+					</button>
 				))}
 			</div>
 			{showButton && (

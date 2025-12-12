@@ -97,14 +97,7 @@ export function CampfireRoom({gameState, onChoose, onContinue}: CampfireRoomProp
 					<article className="RewardsBox">
 						<div className="Cards">
 							{cardsToShow.map((card) => (
-								<div
-									key={card.id}
-									className="CardBox"
-									role="button"
-									tabIndex={0}
-									onClick={() => handleCardSelect(card)}
-									onKeyDown={(e) => e.key === 'Enter' && handleCardSelect(card)}
-								>
+								<button type="button" key={card.id} className="CardBox" onClick={() => handleCardSelect(card)}>
 									<div className={`Card ${card.type}`} data-card-id={card.id} data-card-type={card.type}>
 										<div className="Card-inner">
 											<span className="Card-energy EnergyBadge">{card.energy}</span>
@@ -118,7 +111,7 @@ export function CampfireRoom({gameState, onChoose, onContinue}: CampfireRoomProp
 											<p className="Card-description">{card.description}</p>
 										</div>
 									</div>
-								</div>
+								</button>
 							))}
 						</div>
 						<p className="center" style={{marginTop: '2rem'}}>

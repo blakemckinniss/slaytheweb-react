@@ -79,13 +79,11 @@ export function VictoryRoom({gameState: _gameState, onSelectCard, onContinue}: V
 							const upgradedCard = !card.upgraded ? createCard(card.name, true) : null
 
 							return (
-								<div
+								<button
+									type="button"
 									key={card.id}
 									className={`CardBox${selectedIndex === index ? ' is-selected' : ''}${isFlipped ? ' is-flipped' : ''}`}
-									role="button"
-									tabIndex={0}
 									onClick={() => handleCardClick(index)}
-									onKeyDown={(e) => e.key === 'Enter' && handleCardClick(index)}
 								>
 									{/* Base card */}
 									<div className={`Card ${card.type}`} data-card-id={card.id} data-card-type={card.type}>
@@ -122,7 +120,7 @@ export function VictoryRoom({gameState: _gameState, onSelectCard, onContinue}: V
 											</div>
 										</div>
 									)}
-								</div>
+								</button>
 							)
 						})}
 					</div>

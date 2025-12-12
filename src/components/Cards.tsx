@@ -34,7 +34,7 @@ function CardComponent({card, gameState, onPlay}: CardComponentProps) {
 		.filter(Boolean)
 		.join(' ')
 
-	const handleClick = (event: MouseEvent<HTMLDivElement>) => {
+	const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
 		if (onPlay && playable && 'id' in card) {
 			// Default target based on card target
 			const target = card.target === 'player' ? 'player' : 'enemy0'
@@ -43,16 +43,15 @@ function CardComponent({card, gameState, onPlay}: CardComponentProps) {
 	}
 
 	return (
-		<div
+		<button
+			type="button"
 			className={cardClasses}
 			data-card-id={cardId}
 			data-card-target={card.target}
-			role="button"
 			tabIndex={playable ? 0 : -1}
 			onClick={handleClick}
-			onKeyDown={(e) => e.key === 'Enter' && handleClick(e as unknown as React.MouseEvent<HTMLDivElement>)}
 			draggable={playable && !!onPlay}
-			{...(playable ? {} : {disabled: true})}
+			disabled={!playable}
 		>
 			<div className="Card-inner">
 				<header className="Card-header">
@@ -69,7 +68,7 @@ function CardComponent({card, gameState, onPlay}: CardComponentProps) {
 					<span className="Card-type">{card.type}</span>
 				</footer>
 			</div>
-		</div>
+		</button>
 	)
 }
 

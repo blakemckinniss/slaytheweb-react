@@ -18,15 +18,9 @@ export function CardPair({card, gameState}: CardPairProps) {
 	const upgradedCard = createCard(card.name, true)
 
 	return (
-		<div
-			className={`CardBox ${flipped ? 'is-flipped' : ''}`}
-			onClick={() => setFlipped(!flipped)}
-			onKeyDown={(e) => e.key === 'Enter' && setFlipped(!flipped)}
-			role="button"
-			tabIndex={0}
-		>
+		<button type="button" className={`CardBox ${flipped ? 'is-flipped' : ''}`} onClick={() => setFlipped(!flipped)}>
 			<Card card={card} gameState={gameState} />
 			<Card card={upgradedCard} gameState={gameState} />
-		</div>
+		</button>
 	)
 }
