@@ -2,6 +2,7 @@
 
 import {produce} from 'immer'
 import {useCallback, useEffect, useState} from 'react'
+import type {FutureAction} from '@/game/action-manager'
 import actions from '@/game/actions'
 import {createCard} from '@/game/cards'
 import {Monster} from '@/game/monster'
@@ -90,8 +91,7 @@ export function DebugUI() {
 	const executeAction = () => {
 		if (!game || !selectedAction) return
 		try {
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			game.enqueue({type: selectedAction as any, ...actionParams})
+			game.enqueue({type: selectedAction as FutureAction['type'], ...actionParams})
 			game.dequeue()
 			setHistory((prev) => [
 				...prev,
@@ -148,8 +148,7 @@ export function DebugUI() {
 			const {x, y} = draft.dungeon
 			draft.dungeon.graph[y][x].room = room
 		})
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		game.enqueue({type: 'endEncounter' as any})
+		game.enqueue({type: 'endEncounter' as FutureAction['type']})
 		game.dequeue()
 		forceUpdate({})
 	}
@@ -450,8 +449,7 @@ function MonsterEditor({monster, index, game, onUpdate}: MonsterEditorProps) {
 					type="button"
 					className="Button"
 					onClick={() => {
-						// eslint-disable-next-line @typescript-eslint/no-explicit-any
-						game.enqueue({type: 'addHealth' as any, target: `enemy${index}`, amount: addHp})
+						game.enqueue({type: 'addHealth' as FutureAction['type'], target: `enemy${index}`, amount: addHp})
 						game.dequeue()
 						onUpdate()
 					}}
@@ -472,8 +470,12 @@ function MonsterEditor({monster, index, game, onUpdate}: MonsterEditorProps) {
 					type="button"
 					className="Button"
 					onClick={() => {
-						// eslint-disable-next-line @typescript-eslint/no-explicit-any
-						game.enqueue({type: 'setPower' as any, target: `enemy${index}`, power: powerType, amount: powerAmount})
+						game.enqueue({
+							type: 'setPower' as FutureAction['type'],
+							target: `enemy${index}`,
+							power: powerType,
+							amount: powerAmount,
+						})
 						game.dequeue()
 						onUpdate()
 					}}

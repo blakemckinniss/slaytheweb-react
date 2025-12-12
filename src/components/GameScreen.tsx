@@ -3,6 +3,7 @@
 import {type KeyboardEvent, useCallback, useEffect, useRef, useState} from 'react'
 import type {Game} from '@/game'
 import {createNewGame, getCurrRoom, initGame, isCurrRoomCompleted, isDungeonCompleted} from '@/game'
+import type {FutureAction} from '@/game/action-manager'
 import gsap, {Flip} from '@/lib/animations'
 import enableDragDrop from '@/lib/dragdrop'
 import * as sounds from '@/lib/sounds'
@@ -474,7 +475,7 @@ export function GameScreen({selectedDeck, onWin, onLose}: GameScreenProps) {
 				</div>
 			</OverlayWithButton>
 
-			<Overlay id="Console" middle>
+			<Overlay id="Console">
 				<Console
 					game={gameRef.current}
 					gameState={state}
