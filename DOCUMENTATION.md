@@ -4,12 +4,15 @@ Throughout the project I've attempted to document and leave comments. Go ahead a
 
 In the root of this project you'll find configuration files as well as three folders:
 
-- [src](src/) The web root. 
+- [src](src/) The source code
   - [content](src/content) contains cards, dungeons, encounters and monsters etc.
   - [game](src/game) contains the core game logic
-  - [ui](src/ui) is the example web interface to actually play the game
-- [public](public/) Copied to the web root as-is, used for static images 
-- [tests](tests/) Contains tests for the game. There are no tests for the UI.
+  - [components](src/components) React components for the UI
+  - [lib](src/lib) shared utilities (animations, sounds, etc.)
+  - [types](src/types) TypeScript type definitions
+- [app](app/) Next.js App Router pages and routes
+- [public](public/) Copied to the web root as-is, used for static images
+- [tests](tests/) Contains tests for the game logic.
 
 ### Game
 
@@ -21,7 +24,7 @@ The full game state is always stored in a single, large "game state" object. It 
 
 An action is a function that takes a `state` object, modifies it, and returns a new one. There are actions for drawing a card, dealing damage, applying a debuff... everything you want to do, there's an action.
 
-See all (mostly well documented) actions in [actions.js](src/game/actions.js).
+See all (mostly well documented) actions in [actions.ts](src/game/actions.ts).
 
 #### Action Manager
 
@@ -81,31 +84,37 @@ Contains different monsters, room and dungeons. All created with methods from th
 
 ## Tests
 
-Scripts are checked with [eslint](https://eslint.org/), formatted with [prettier](https://prettier.io/) and tested with [ava](https://github.com/avajs/ava).
+Scripts are checked with [Biome](https://biomejs.dev/) and tested with [Vitest](https://vitest.dev/).
 
-Additionally the ./tests folder contains the tests. Usually a test goes 1) create a game 2) modify the game state with one or more actions 3) assert that the final state is how it you expect.
+The ./tests folder contains the tests. Usually a test goes 1) create a game 2) modify the game state with one or more actions 3) assert that the final state is how you expect.
 
 - `npm test` tests everything once
-- `npm run test:watch` tests continously (good while developing)
+- `npm run test:watch` tests continuously (good while developing)
 - `npm run test:coverage` check test code coverage
-
-Additionally you can run `npm run lint` to automatically format all scripts according to the prettier standards.
-
-You can also just run ava directly and do as you please. Example: `npm test tests/actions.js --watch`
+- `npm run lint` checks and auto-fixes code style
+- `npm run typecheck` runs TypeScript type checking
 
 ## UI
 
-The UI is made with web components, htm and preact. I've tried not to create too many components and abstractions, and copy/paste more, although this might come back to haunt us.
+The UI is built with React and Next.js (App Router). Components are in `src/components/`.
 
-In order to have easy HTML layouts (and more :tm:), we have Astro set up here. This means you can define new routes in src/ui/pages.
+### Routes
+
+Routes are defined in the `app/` directory using Next.js App Router conventions:
+- `/` - Main game
+- `/deck-builder` - Custom deck builder
+- `/collection` - Card collection viewer
+- `/text` - Text-based game mode
+- `/debug` - Debug interface
+- `/stats` - Run statistics
 
 ### Animations
 
-See [animations.js](src/ui/animations.js). Most are made with gsap.
+See [animations.ts](src/lib/animations.ts). Most are made with GSAP.
 
 ### Sounds
 
-See [sounds.js](src/ui/sounds.js) using the Web Audio API.
+See [sounds.ts](src/lib/sounds.ts) using the Web Audio API.
 
 ### Debugging
 
@@ -124,10 +133,12 @@ With the integration of https://github.com/oskarrough/slaytheweb-backend in `gam
 
 In the beginning I made this diagram of how the game works. It's probably outdated now but keeping it here for reference: https://kinopio.club/slay-the-web-Dh3xUjjHbol7RbCuqZQDn.
 
-- JavaScript (ES modules)
-- Web components and Preact HTM for rendering
+### Tech Stack
+
+- TypeScript
+- React 18 with Next.js 14 (App Router)
 - Immer for immutable state updates
-- Error handling: Use try/catch sparingly; prefer validation and early returns
-- JSDoc for documentation
-- No semicolons, single quotes, tabs
+- GSAP for animations
+- Vitest for testing
+- Biome for linting/formatting
 
