@@ -1,3 +1,12 @@
+/**
+ * Forms & Buttons
+ * Dark fantasy styling with metallic accents
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE INPUT STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 input,
 textarea,
 select {
@@ -12,12 +21,38 @@ input[type="text"],
 input[type="number"],
 textarea {
 	font-size: 1em;
-	border: 2px solid var(--text-inverse);
-	border-radius: 0.3em;
-	/* color: var(--text-inverse); */
-	box-shadow: 0 2px var(--text-inverse);
-	/* background: var(--lightblue); */
+	padding: 0.4em 0.6em;
+	background: var(--color-bg-secondary, #252526);
+	color: var(--color-text-primary, #eee);
+	border: 2px solid var(--color-border, oklch(0.30 0.02 250));
+	border-radius: var(--radius-button, 0.5rem);
+	box-shadow:
+		inset 0 1px 3px rgba(0, 0, 0, 0.3),
+		0 1px 0 rgba(255, 255, 255, 0.05);
+	transition:
+		border-color var(--duration-fast, 150ms) var(--ease-smooth),
+		box-shadow var(--duration-fast, 150ms) var(--ease-smooth);
 }
+
+select:focus,
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+	outline: none;
+	border-color: var(--color-gold, oklch(0.75 0.12 85));
+	box-shadow:
+		inset 0 1px 3px rgba(0, 0, 0, 0.3),
+		0 0 0.5rem var(--color-gold-dim, oklch(0.60 0.10 85));
+}
+
+input[type="text"],
+input[type="number"] {
+	min-height: 2rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CURSOR OVERRIDES
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 a,
 button,
@@ -27,101 +62,212 @@ summary {
 		auto;
 }
 
-button.primary {
-	font-weight: 600;
-	/* background: var(--teal); */
-	/* color: var(--text); */
-
-	&:active,
-	&:hover {
-		/* background: color-mix(in oklab, var(--teal), white 6%); */
-		/* color: var(--text); */
-	}
+a {
+	color: var(--color-gold, oklch(0.75 0.12 85));
+	text-decoration-thickness: 1px;
+	text-underline-offset: 2px;
+	transition: color var(--duration-fast, 150ms) var(--ease-smooth);
 }
 
-button[danger] {
-	background: var(--red);
-	color: var(--text);
-
-	&:hover {
-		background: color-mix(in oklab, var(--red), black 30%);
-	}
+a:hover {
+	color: var(--color-gold-bright, oklch(0.85 0.14 85));
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BUTTON STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .Button,
 .driver-popover .driver-popover-footer button {
+	font-family: var(--font-ui);
 	font-size: 1rem;
-	padding: 0.4em 0.75rem 0.4em;
-	border: 3px solid var(--text-inverse);
-	border-radius: 0.4em;
-	background: var(--lightblue);
-	color: var(--text-inverse);
-	box-shadow: 0 0.2em var(--text-inverse);
+	font-weight: 600;
+	padding: 0.5em 1rem 0.55em;
+	border: 2px solid rgba(0, 0, 0, 0.4);
+	border-radius: var(--radius-button, 0.5rem);
 	text-decoration: none;
-	transition: box-shadow 100ms;
+	cursor: pointer;
+
+	/* Metallic gradient */
+	background: linear-gradient(
+		180deg,
+		oklch(0.55 0.08 180) 0%,
+		oklch(0.45 0.10 180) 100%
+	);
+	color: var(--color-text-primary, #eee);
+
+	/* Depth effect */
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.2),
+		inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+		0 2px 4px rgba(0, 0, 0, 0.4);
+
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+	transition:
+		transform var(--duration-fast, 150ms) var(--ease-smooth),
+		box-shadow var(--duration-fast, 150ms) var(--ease-smooth),
+		background var(--duration-fast, 150ms) var(--ease-smooth);
 }
+
 .Button + .Button {
-	margin-left: 0.2em;
+	margin-left: 0.5em;
 }
+
 .Button:hover,
 .Button:focus,
 .driver-popover .driver-popover-footer button:hover,
 .driver-popover .driver-popover-footer button:focus {
-	background: hsl(194.7, 53.3%, 83%);
-	/* box-shadow: 0 0.1em var(--text-inverse); */
+	background: linear-gradient(
+		180deg,
+		oklch(0.60 0.10 180) 0%,
+		oklch(0.50 0.10 180) 100%
+	);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.25),
+		inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+		0 0 0.75rem var(--color-energy, oklch(0.50 0.10 180)),
+		0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 .Button:active:not([disabled]) {
-	position: relative;
-	top: 0.1em;
-	box-shadow: none;
+	transform: translateY(2px);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.1),
+		inset 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .Button.selected {
-	background: color-mix(in oklab, var(--lightblue), black 30%);
+	background: linear-gradient(
+		180deg,
+		oklch(0.45 0.08 180) 0%,
+		oklch(0.35 0.08 180) 100%
+	);
+	box-shadow:
+		inset 0 2px 4px rgba(0, 0, 0, 0.4),
+		0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .Button[disabled] {
 	cursor: not-allowed;
-	color: gray;
+	opacity: 0.5;
+	background: linear-gradient(
+		180deg,
+		oklch(0.25 0.02 250) 0%,
+		oklch(0.20 0.02 250) 100%
+	);
+	color: oklch(0.50 0.01 250);
+	box-shadow: none;
 }
 
-input[type="text"],
-input[type="number"] {
-	min-height: 1.5rem;
+/* ═══════════════════════════════════════════════════════════════════════════
+   BUTTON VARIANTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Primary - Gold accent for main actions */
+button.primary,
+.Button--primary {
+	background: linear-gradient(
+		180deg,
+		var(--color-gold, oklch(0.75 0.12 85)) 0%,
+		oklch(0.65 0.12 85) 100%
+	);
+	color: var(--color-text-inverse, #111);
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
+	border-color: oklch(0.55 0.10 85);
 }
 
-.Overlay input[type="text"] {
-	color-scheme: dark;
+button.primary:hover,
+.Button--primary:hover {
+	background: linear-gradient(
+		180deg,
+		var(--color-gold-bright, oklch(0.85 0.14 85)) 0%,
+		oklch(0.70 0.12 85) 100%
+	);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.3),
+		0 0 1rem var(--color-gold-dim, oklch(0.60 0.10 85)),
+		0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
-a {
-	color: inherit;
+/* Danger - Red for destructive actions */
+button[danger],
+.Button--danger {
+	background: linear-gradient(
+		180deg,
+		var(--color-danger, oklch(0.50 0.15 25)) 0%,
+		oklch(0.40 0.15 25) 100%
+	);
+	border-color: oklch(0.35 0.12 25);
 }
 
-.Form {
-	fieldset {
-		display: flex;
-		flex-flow: column;
-		gap: 0.5rem;
-	}
+button[danger]:hover,
+.Button--danger:hover {
+	background: linear-gradient(
+		180deg,
+		var(--color-danger-hover, oklch(0.55 0.18 25)) 0%,
+		oklch(0.45 0.15 25) 100%
+	);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.2),
+		0 0 0.75rem var(--color-danger, oklch(0.50 0.15 25)),
+		0 2px 4px rgba(0, 0, 0, 0.4);
+}
 
-	label {
-		display: grid;
-		grid-template-columns: 6rem 1fr;
-		align-items: center;
-	}
+/* Ghost - Minimal style for secondary actions */
+.Button--ghost {
+	background: transparent;
+	border-color: var(--color-border, oklch(0.30 0.02 250));
+	box-shadow: none;
+}
 
-	& :is(input) {
-		margin-right: auto;
-		padding: 0.25rem;
-	}
+.Button--ghost:hover {
+	background: var(--color-hover, oklch(0.25 0.02 250));
+	border-color: var(--color-gold-dim, oklch(0.60 0.10 85));
+	box-shadow: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FORM LAYOUTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.Form fieldset {
+	display: flex;
+	flex-flow: column;
+	gap: 0.75rem;
+	border: none;
+	padding: 0;
+	margin: 0;
+}
+
+.Form label {
+	display: grid;
+	grid-template-columns: 8rem 1fr;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--color-text-secondary, oklch(0.70 0.01 250));
+}
+
+.Form input {
+	margin-right: auto;
+	padding: 0.35rem 0.5rem;
 }
 
 .Form--vertical {
-	/* display: flex; */
-	/* flex-direction: column; */
-	& :is([type="text"], [type="number"]) {
-		/* width: 100%; */
+	label {
+		grid-template-columns: 1fr;
+		gap: 0.25rem;
 	}
+
+	input[type="text"],
+	input[type="number"] {
+		width: 100%;
+	}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OVERLAY INPUT DARK MODE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.Overlay input[type="text"] {
+	color-scheme: dark;
 }

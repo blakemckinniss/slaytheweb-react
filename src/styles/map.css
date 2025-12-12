@@ -16,8 +16,8 @@
 .SlayMap {
 	--rows: 12;
 	--columns: 6;
-	--pathColor: chocolate;
-	--highlight: gold;
+	--pathColor: oklch(0.50 0.08 50);
+	--highlight: var(--color-gold, oklch(0.75 0.12 85));
 	--nodeSize: 1.5em;
 
 	box-sizing: border-box;
@@ -27,11 +27,12 @@
 	min-height: 80vh;
 	padding: 1em;
 	position: relative;
-	border-radius: 0.75rem;
-	background: hsl(120, 17.5%, 19%);
-	border: 2px groove var(--pathColor);
-	outline: 1px solid var(--pathColor);
-	outline-offset: -0.5rem;
+	border-radius: var(--radius-card, 0.75rem);
+	background: var(--color-bg-secondary, oklch(0.16 0.01 250));
+	border: 2px solid oklch(0.30 0.02 250);
+	box-shadow:
+		inset 0 0 30px rgba(0, 0, 0, 0.5),
+		0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 .SlayMap-graph {
@@ -59,13 +60,15 @@
 	z-index: 2;
 	border-radius: 50%;
 	transition:
-		opacity 250ms,
-		border-color 250ms,
-		transform 150ms;
-	background: var(--bg);
+		opacity 250ms var(--ease-smooth),
+		border-color 250ms var(--ease-smooth),
+		transform 150ms var(--ease-smooth),
+		box-shadow 250ms var(--ease-smooth);
+	background: var(--color-bg-primary, oklch(0.13 0.01 250));
 	width: 3rem;
 	height: 3rem;
 	cursor: default;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .SlayMap-node--empty {
@@ -98,7 +101,10 @@
 
 .SlayMap-node.is-selectable:hover {
 	border-color: var(--highlight);
-	transform: scale(1.1);
+	transform: scale(1.15);
+	box-shadow:
+		0 0 1rem var(--color-gold-dim, oklch(0.60 0.10 85)),
+		0 4px 8px rgba(0, 0, 0, 0.4);
 }
 
 .SlayMap-node-icon {
@@ -121,9 +127,10 @@
 }
 
 .SlayMap-node--boss {
-	border-color: gold;
+	border-color: var(--color-gold, oklch(0.75 0.12 85));
 	animation: nodeTypeBoss 3s alternate infinite;
 	border-width: 0.3rem;
+	box-shadow: 0 0 1.5rem var(--color-gold-dim, oklch(0.60 0.10 85));
 }
 
 .SlayMap-legend {
@@ -331,10 +338,12 @@ slay-map svg.paths line {
 
 @keyframes nodeTypeBoss {
 	0% {
-		border-color: gold;
+		border-color: var(--color-gold, oklch(0.75 0.12 85));
+		box-shadow: 0 0 1rem var(--color-gold-dim, oklch(0.60 0.10 85));
 	}
 	100% {
-		border-color: cyan;
+		border-color: var(--color-gold-bright, oklch(0.85 0.14 85));
+		box-shadow: 0 0 2rem var(--color-gold, oklch(0.75 0.12 85));
 	}
 }
 
