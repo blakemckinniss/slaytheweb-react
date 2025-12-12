@@ -24,7 +24,7 @@ textarea {
 	padding: 0.4em 0.6em;
 	background: var(--color-bg-secondary, #252526);
 	color: var(--color-text-primary, #eee);
-	border: 2px solid var(--color-border, oklch(0.30 0.02 250));
+	border: 2px solid var(--color-border, oklch(0.3 0.02 250));
 	border-radius: var(--radius-button, 0.5rem);
 	box-shadow:
 		inset 0 1px 3px rgba(0, 0, 0, 0.3),
@@ -42,7 +42,7 @@ textarea:focus {
 	border-color: var(--color-gold, oklch(0.75 0.12 85));
 	box-shadow:
 		inset 0 1px 3px rgba(0, 0, 0, 0.3),
-		0 0 0.5rem var(--color-gold-dim, oklch(0.60 0.10 85));
+		0 0 0.5rem var(--color-gold-dim, oklch(0.6 0.1 85));
 }
 
 input[type="text"],
@@ -89,11 +89,7 @@ a:hover {
 	cursor: pointer;
 
 	/* Metallic gradient */
-	background: linear-gradient(
-		180deg,
-		oklch(0.55 0.08 180) 0%,
-		oklch(0.45 0.10 180) 100%
-	);
+	background: linear-gradient(180deg, oklch(0.55 0.08 180) 0%, oklch(0.45 0.1 180) 100%);
 	color: var(--color-text-primary, #eee);
 
 	/* Depth effect */
@@ -117,15 +113,11 @@ a:hover {
 .Button:focus,
 .driver-popover .driver-popover-footer button:hover,
 .driver-popover .driver-popover-footer button:focus {
-	background: linear-gradient(
-		180deg,
-		oklch(0.60 0.10 180) 0%,
-		oklch(0.50 0.10 180) 100%
-	);
+	background: linear-gradient(180deg, oklch(0.6 0.1 180) 0%, oklch(0.5 0.1 180) 100%);
 	box-shadow:
 		inset 0 1px 0 rgba(255, 255, 255, 0.25),
 		inset 0 -1px 0 rgba(0, 0, 0, 0.2),
-		0 0 0.75rem var(--color-energy, oklch(0.50 0.10 180)),
+		0 0 0.75rem var(--color-energy, oklch(0.5 0.1 180)),
 		0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
@@ -137,11 +129,7 @@ a:hover {
 }
 
 .Button.selected {
-	background: linear-gradient(
-		180deg,
-		oklch(0.45 0.08 180) 0%,
-		oklch(0.35 0.08 180) 100%
-	);
+	background: linear-gradient(180deg, oklch(0.45 0.08 180) 0%, oklch(0.35 0.08 180) 100%);
 	box-shadow:
 		inset 0 2px 4px rgba(0, 0, 0, 0.4),
 		0 1px 0 rgba(255, 255, 255, 0.05);
@@ -150,12 +138,8 @@ a:hover {
 .Button[disabled] {
 	cursor: not-allowed;
 	opacity: 0.5;
-	background: linear-gradient(
-		180deg,
-		oklch(0.25 0.02 250) 0%,
-		oklch(0.20 0.02 250) 100%
-	);
-	color: oklch(0.50 0.01 250);
+	background: linear-gradient(180deg, oklch(0.25 0.02 250) 0%, oklch(0.2 0.02 250) 100%);
+	color: oklch(0.5 0.01 250);
 	box-shadow: none;
 }
 
@@ -166,63 +150,47 @@ a:hover {
 /* Primary - Gold accent for main actions */
 button.primary,
 .Button--primary {
-	background: linear-gradient(
-		180deg,
-		var(--color-gold, oklch(0.75 0.12 85)) 0%,
-		oklch(0.65 0.12 85) 100%
-	);
+	background: linear-gradient(180deg, var(--color-gold, oklch(0.75 0.12 85)) 0%, oklch(0.65 0.12 85) 100%);
 	color: var(--color-text-inverse, #111);
 	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.3);
-	border-color: oklch(0.55 0.10 85);
+	border-color: oklch(0.55 0.1 85);
 }
 
 button.primary:hover,
 .Button--primary:hover {
-	background: linear-gradient(
-		180deg,
-		var(--color-gold-bright, oklch(0.85 0.14 85)) 0%,
-		oklch(0.70 0.12 85) 100%
-	);
+	background: linear-gradient(180deg, var(--color-gold-bright, oklch(0.85 0.14 85)) 0%, oklch(0.7 0.12 85) 100%);
 	box-shadow:
 		inset 0 1px 0 rgba(255, 255, 255, 0.3),
-		0 0 1rem var(--color-gold-dim, oklch(0.60 0.10 85)),
+		0 0 1rem var(--color-gold-dim, oklch(0.6 0.1 85)),
 		0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 /* Danger - Red for destructive actions */
 button[danger],
 .Button--danger {
-	background: linear-gradient(
-		180deg,
-		var(--color-danger, oklch(0.50 0.15 25)) 0%,
-		oklch(0.40 0.15 25) 100%
-	);
+	background: linear-gradient(180deg, var(--color-danger, oklch(0.5 0.15 25)) 0%, oklch(0.4 0.15 25) 100%);
 	border-color: oklch(0.35 0.12 25);
 }
 
 button[danger]:hover,
 .Button--danger:hover {
-	background: linear-gradient(
-		180deg,
-		var(--color-danger-hover, oklch(0.55 0.18 25)) 0%,
-		oklch(0.45 0.15 25) 100%
-	);
+	background: linear-gradient(180deg, var(--color-danger-hover, oklch(0.55 0.18 25)) 0%, oklch(0.45 0.15 25) 100%);
 	box-shadow:
 		inset 0 1px 0 rgba(255, 255, 255, 0.2),
-		0 0 0.75rem var(--color-danger, oklch(0.50 0.15 25)),
+		0 0 0.75rem var(--color-danger, oklch(0.5 0.15 25)),
 		0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 /* Ghost - Minimal style for secondary actions */
 .Button--ghost {
 	background: transparent;
-	border-color: var(--color-border, oklch(0.30 0.02 250));
+	border-color: var(--color-border, oklch(0.3 0.02 250));
 	box-shadow: none;
 }
 
 .Button--ghost:hover {
 	background: var(--color-hover, oklch(0.25 0.02 250));
-	border-color: var(--color-gold-dim, oklch(0.60 0.10 85));
+	border-color: var(--color-gold-dim, oklch(0.6 0.1 85));
 	box-shadow: none;
 }
 
@@ -244,7 +212,7 @@ button[danger]:hover,
 	grid-template-columns: 8rem 1fr;
 	align-items: center;
 	gap: 0.5rem;
-	color: var(--color-text-secondary, oklch(0.70 0.01 250));
+	color: var(--color-text-secondary, oklch(0.7 0.01 250));
 }
 
 .Form input {

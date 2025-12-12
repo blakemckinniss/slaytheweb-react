@@ -1,4 +1,12 @@
-/* The button to toggle overlay */
+/**
+ * Overlay - Modal and drawer system
+ * Frosted glass effect with smooth transitions
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OVERLAY CONTAINER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .Overlay[open],
 .Overlay.is-open {
 	position: absolute;
@@ -19,6 +27,10 @@
 	z-index: 5;
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   TOGGLE BUTTON
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .Overlay > button {
 	font-size: 1rem;
 	position: absolute;
@@ -27,52 +39,51 @@
 	z-index: 3;
 	background: none;
 	border: 0;
-	color: var(--text);
+	color: var(--color-text-primary);
 	box-shadow: none;
 }
+
+/* Position variants */
 .Overlay[topleft] > button,
 .Overlay--topleft > button {
 	top: 0;
 	left: 0;
 }
+
 .Overlay[topright] > button,
 .Overlay--topright > button {
 	top: 0;
 	right: 0;
 }
+
 .Overlay[topright2] > button,
 .Overlay--topright2 > button {
 	right: 5rem;
 }
+
 .Overlay[topleft2] > button,
 .Overlay--topleft2 > button {
 	left: 10rem;
 }
+
 .Overlay[bottomleft] > button,
 .Overlay--bottomleft > button {
 	top: auto;
 	bottom: 0;
 	left: 0;
 }
+
 .Overlay[bottomright] > button,
 .Overlay--bottomright > button {
 	top: auto;
 	bottom: 0;
 	right: 0;
 }
-.Overlay[middle] .Overlay-content,
-.Overlay--middle .Overlay-content {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	/* Make middle overlay content visible by default */
-	top: 0;
-	visibility: visible;
-	pointer-events: auto;
-	z-index: 2;
-	opacity: 1;
-	transform: translate3d(0, 0, 0);
-}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OVERLAY CONTENT
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .Overlay-content {
 	position: absolute;
 	top: 100%;
@@ -87,8 +98,27 @@
 	visibility: hidden;
 	pointer-events: none;
 }
+
+/* Middle overlay content visible by default */
+.Overlay[middle] .Overlay-content,
+.Overlay--middle .Overlay-content {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	top: 0;
+	visibility: visible;
+	pointer-events: auto;
+	z-index: 2;
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BACKDROP (frosted glass)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .Overlay-bg {
-	transition: background 400ms;
+	transition: background var(--duration-slow) var(--ease-smooth);
 	margin: 0;
 	position: absolute;
 	top: 0;
@@ -97,13 +127,17 @@
 	bottom: 0;
 	z-index: 1;
 	display: none;
-	/* transform: translateX(100%); */
 }
-/* Open overlays */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OPEN STATE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .Overlay[open] > button,
 .Overlay.is-open > button {
-	background: linear-gradient(to right, brown 40%, transparent);
+	background: linear-gradient(to right, var(--color-health) 40%, transparent);
 }
+
 .Overlay[open] .Overlay-content,
 .Overlay.is-open .Overlay-content {
 	top: 0;
@@ -113,21 +147,25 @@
 	opacity: 1;
 	transform: translate3d(0, 0, 0);
 	transition:
-		opacity 200ms 60ms var(--easing),
-		transform 300ms 60ms var(--easing);
+		opacity var(--duration-normal) 60ms var(--ease-smooth),
+		transform var(--duration-slow) 60ms var(--ease-smooth);
 }
+
 .Overlay[open] .Overlay-bg,
 .Overlay.is-open .Overlay-bg,
 .Overlay--middle .Overlay-bg {
 	display: block;
 	transform: translateX(0);
 	/* Frosted glass effect */
-	background: var(--color-bg-overlay, rgba(10, 12, 15, 0.85));
+	background: var(--color-bg-overlay);
 	backdrop-filter: blur(8px);
 	-webkit-backdrop-filter: blur(8px);
 }
 
-/* Inside overlays cards are allowed to wrap */
+/* ═══════════════════════════════════════════════════════════════════════════
+   CARDS IN OVERLAY (wrap layout)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .Overlay[open] .Cards,
 .Overlay.is-open .Cards {
 	margin-top: 2rem;

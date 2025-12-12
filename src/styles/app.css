@@ -1,3 +1,8 @@
+/**
+ * App Layout & Core Components
+ * Main application structure and shared components
+ */
+
 *,
 *::after,
 *::before {
@@ -6,19 +11,22 @@
 
 html {
 	min-height: 100%;
-	background-color: var(--color-bg-primary, var(--bg));
+	background-color: var(--color-bg-primary);
 	background-attachment: fixed;
 	background-position: 50%;
 	background-size: cover;
 	background-repeat: no-repeat;
-	color: var(--color-text-primary, var(--text));
+	color: var(--color-text-primary);
 	cursor: url(/images/cursors/default.png), auto;
 }
 
 body {
 	margin: 0;
-	/* overflow-y: scroll; */
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITY ATTRIBUTES
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .scroll,
 [scroll] {
@@ -53,6 +61,10 @@ tbody {
 	font-size: smaller;
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   APP CONTAINER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .App {
 	position: relative;
 	width: 100%;
@@ -61,6 +73,10 @@ tbody {
 	flex-flow: column;
 	overflow: hidden;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DYNAMIC BACKGROUND
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .App-background {
 	margin: 0;
@@ -75,6 +91,7 @@ tbody {
 	background-position: center;
 	background-image: url("/images/scenes/moonlit-landscape-1904.jpg");
 }
+
 .App-background[data-room-index="1"] {
 	background-image: url("/images/scenes/arietty.webp");
 }
@@ -109,11 +126,11 @@ tbody {
 	background-image: url("/images/scenes/ponyo.jpg");
 }
 
-/* Darkens the top of the screen to highlight the player+monsters on the background. */
+/* Vignette overlay for readability */
 .App-background::before,
 .App-background::after {
 	content: "";
-	background: linear-gradient(to bottom, #0f1642, transparent);
+	background: linear-gradient(to bottom, var(--color-bg-primary), transparent);
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -121,16 +138,21 @@ tbody {
 	height: 30vh;
 	z-index: -1;
 }
+
 .App-background::after {
 	top: initial;
 	bottom: 0;
-	background: linear-gradient(to top, #0f1642, transparent);
+	background: linear-gradient(to top, var(--color-bg-primary), transparent);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FADE IN ANIMATIONS
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .App-background,
 .Targets,
 .Overlay {
-	animation: fade-in 1000ms cubic-bezier(0.23, 1, 0.32, 1);
+	animation: fade-in 1000ms var(--ease-smooth);
 	animation-fill-mode: both;
 }
 
@@ -138,22 +160,10 @@ tbody {
 	animation-delay: 200ms;
 }
 
-@keyframes fade-in {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
+/* ═══════════════════════════════════════════════════════════════════════════
+   ENERGY BADGE - Diamond shape for player energy
+   ═══════════════════════════════════════════════════════════════════════════ */
 
-.Split {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 0;
-}
-
-/* Energy Badge - diamond shape for player energy */
 .EnergyBadge {
 	position: relative;
 	z-index: 1;
@@ -165,11 +175,7 @@ tbody {
 	align-items: center;
 	border: 3px solid rgba(0, 0, 0, 0.8);
 	transform: rotate(45deg);
-	background: linear-gradient(
-		135deg,
-		var(--color-energy-bright, oklch(0.60 0.12 180)) 0%,
-		var(--color-energy, oklch(0.50 0.10 180)) 100%
-	);
+	background: linear-gradient(135deg, var(--color-energy-bright) 0%, var(--color-energy) 100%);
 	text-shadow:
 		2px 2px 0 #000,
 		-1px -1px 0 #000,
@@ -177,10 +183,12 @@ tbody {
 		-1px 1px 0 #000,
 		1px 1px 0 #000;
 	box-shadow:
-		0 0 0.5rem var(--color-energy, oklch(0.50 0.10 180)),
+		0 0 0.5rem var(--color-energy),
 		inset 0 1px 0 rgba(255, 255, 255, 0.2);
 	margin-left: 1rem;
-	transition: background 400ms var(--ease-smooth), box-shadow 400ms var(--ease-smooth);
+	transition:
+		background var(--duration-slow) var(--ease-smooth),
+		box-shadow var(--duration-slow) var(--ease-smooth);
 	user-select: none;
 	-webkit-user-select: none;
 }
@@ -191,23 +199,13 @@ tbody {
 }
 
 .no-energy .EnergyBadge {
-	background: linear-gradient(
-		135deg,
-		oklch(0.25 0.02 250) 0%,
-		oklch(0.18 0.01 250) 100%
-	);
+	background: linear-gradient(135deg, var(--color-disabled) 0%, var(--color-bg-secondary) 100%);
 	box-shadow: none;
 }
 
-@keyframes pulse {
-	from {
-		background: var(--lightblue);
-	}
-	to {
-		background: white;
-		box-shadow: 0px 0px 13px 3px var(--yellow);
-	}
-}
+/* ═══════════════════════════════════════════════════════════════════════════
+   ACTIONS BAR
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .Actions {
 	text-align: right;
@@ -218,35 +216,51 @@ tbody {
 
 .EndTurn:hover {
 	transition-duration: 80ms;
-	box-shadow: 0px 0px 15px 4px var(--yellow);
+	box-shadow: 0px 0px 15px 4px var(--color-gold);
 }
+
 .no-energy .EndTurn {
-	animation: pulse 1.5s infinite alternate;
+	animation: pulse-energy 1.5s infinite alternate;
 	animation-timing-function: ease-out;
 }
 
-/* In your hand, the cards stack a bit */
+@keyframes pulse-energy {
+	from {
+		background: var(--color-energy);
+	}
+	to {
+		background: var(--color-text-primary);
+		box-shadow: 0px 0px 13px 3px var(--color-gold);
+	}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HAND (cards at bottom)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .Hand {
 	margin-top: 1rem;
 	transform: translateY(2rem);
 }
+
 .Hand .Cards {
 	padding-left: 4rem;
 	padding-right: 4rem;
 }
+
 .Hand .Card {
 	margin-left: -1.5rem;
 	cursor:
 		url(/images/cursors/grab-open.png) 10 0,
 		grab;
 }
+
 .Hand .Card[disabled] {
 	cursor: not-allowed;
 }
+
 .Hand .Card:hover {
-	/* transition-duration: 60ms; */
-	/* transform: translate3d(0, -1rem, 0) scale(1.25) rotate(0deg) !important; */
-	box-shadow: 0 0 0.75em gold;
+	box-shadow: 0 0 0.75em var(--color-gold);
 	z-index: 1;
 }
 
@@ -257,8 +271,11 @@ tbody {
 	z-index: 1;
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONTAINERS & LAYOUTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .Container {
-	/* min-height: 100vh; */
 	display: flex;
 	margin: auto;
 	flex-flow: column;
@@ -275,6 +292,16 @@ tbody {
 	align-items: center;
 }
 
+.Split {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SPLASH SCREEN
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .Splash-spoder {
 	width: 10%;
 	position: absolute;
@@ -288,17 +315,18 @@ tbody {
 	bottom: 3%;
 	left: 3%;
 	font-size: max(16px, min(15vmin, 10rem));
-	color: var(--yellow);
+	color: var(--color-gold);
 	pointer-events: none;
 }
 
-/* Used in the main menu */
+/* ═══════════════════════════════════════════════════════════════════════════
+   LAST RUN BADGE (main menu)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .LastRun {
 	position: absolute;
 	bottom: 0px;
 	right: 3px;
-	/* background: var(--yellow); */
-	/* padding: 1px 3px; */
 	font-size: x-small;
 	text-decoration: none;
 }
@@ -307,14 +335,19 @@ tbody {
 	position: relative;
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   BOX COMPONENTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .Box,
 .Box--text {
 	margin: 1rem auto;
-	background: hsla(17, 6%, 70%, 1);
-	color: hsl(17, 6%, 7%);
+	background: var(--color-bg-secondary);
+	color: var(--color-text-primary);
 	padding: 1rem;
-	border-radius: 0.75rem;
-	border: 2px solid hsla(17, 6%, 3%, 1);
+	border-radius: var(--radius-card);
+	border: 2px solid var(--color-border);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 	width: 100%;
 	min-width: 15rem;
 	max-width: 60ch;
@@ -325,16 +358,13 @@ tbody {
 }
 
 .Box--text {
-	/* background: hsla(17, 6%, 53%, 1); */
-	background: var(--text-inverse);
-	color: inherit;
+	background: var(--color-bg-tertiary);
 	max-width: 30rem;
 	text-align: left;
 }
 
 .Box--text a {
-	color: var(--yellow);
-	/* color: hsl(50.4, 70%, 56%); */
+	color: var(--color-gold);
 	text-decoration-thickness: from-font;
 }
 
@@ -346,6 +376,10 @@ tbody {
 .Box :where(h2, h3, h4) {
 	text-shadow: none;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OPTIONS MENU
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .Options {
 	display: flex;
@@ -374,68 +408,54 @@ tbody {
 	gap: 0.25rem;
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   REWARDS BOX
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .RewardsBox {
 	text-align: center;
-	/* so card animations dont cause scroll */
 	overflow: hidden;
 }
+
 .RewardsBox h2 {
 	margin-bottom: 4rem;
 }
+
 .RewardsBox .Cards {
 	min-height: 0;
 	gap: 1rem;
 }
+
 .RewardsBox .CardBox {
 	transform: rotate(0deg) !important;
 }
+
 .RewardsBox .Card {
 	min-height: var(--card-height);
 	transform: rotate(0deg);
 }
+
 .RewardsBox .CardBox:hover .Card {
-	box-shadow: 0 0 0.75em gold;
+	box-shadow: 0 0 0.75em var(--color-gold);
 }
+
 .RewardsBox .CardBox.is-selected {
 	transform: translateY(-0.5rem) !important;
 }
+
 .CardBox.is-selected .Card {
-	box-shadow: 0 0 1em gold;
+	box-shadow: 0 0 1em var(--color-gold);
 }
+
 .CardBox {
 	cursor:
 		url(/images/cursors/grab-open.png) 10 0,
 		pointer;
 }
 
-.Form {
-	fieldset {
-		display: flex;
-		flex-flow: column;
-		gap: 0.5rem;
-	}
-
-	label {
-		display: grid;
-		grid-template-columns: 6rem 1fr;
-		align-items: center;
-	}
-
-	& :is(p) {
-		font-size: smaller;
-	}
-	& :is(input) {
-		margin-right: auto;
-		padding: 0.25rem;
-	}
-}
-.Form--vertical {
-	/* display: flex; */
-	/* flex-direction: column; */
-	& :is([type="text"], [type="number"]) {
-		/* width: 100%; */
-	}
-}
+/* ═══════════════════════════════════════════════════════════════════════════
+   FLEX GRID UTILITY
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 .FlexGrid {
 	display: flex;
@@ -444,16 +464,22 @@ tbody {
 	gap: 0.3em;
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   DRIVER.JS TUTORIAL POPOVER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 #driver-popover-content {
-	background-color: var(--bg);
-	color: var(--text);
-	border: 2px solid var(--text);
-	border-radius: 0.4rem;
+	background-color: var(--color-bg-secondary);
+	color: var(--color-text-primary);
+	border: 2px solid var(--color-border);
+	border-radius: var(--radius-badge);
 }
+
 .driver-popover .driver-popover-title {
 	font-size: 1.25rem;
 	margin-top: 0.5rem;
 }
+
 .driver-popover .driver-popover-description,
 .driver-popover .driver-popover-footer button {
 	font-size: 1rem;

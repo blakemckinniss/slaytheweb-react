@@ -1,20 +1,35 @@
-/* Used to animate a number. It pops in and then fades up and away */
+/**
+ * Floating Combat Text
+ * Animated damage/heal/block numbers that float up and fade
+ */
+
 .FCT {
 	display: inline-block;
 	margin: 0;
 	font-size: 5rem;
-	animation: fct-up 3s cubic-bezier(0.23, 1, 0.32, 1);
+	animation: fct-up 3s var(--ease-smooth);
 	animation-fill-mode: both;
 	transform-origin: center;
-	text-shadow: 0.1rem 0.1rem 0px rgba(0, 0, 0, 0.5);
+	color: var(--color-health);
+	text-shadow:
+		0.1rem 0.1rem 0 rgba(0, 0, 0, 0.8),
+		0 0 0.5rem var(--color-health);
 }
+
 .FCT--block {
-	color: #afafff;
+	color: var(--color-block-bright);
 	font-size: 3rem;
+	text-shadow:
+		0.1rem 0.1rem 0 rgba(0, 0, 0, 0.8),
+		0 0 0.5rem var(--color-block);
 }
+
 .FCT--heal {
-	color: #44ff44;
+	color: var(--color-poison);
 	font-size: 3rem;
+	text-shadow:
+		0.1rem 0.1rem 0 rgba(0, 0, 0, 0.8),
+		0 0 0.5rem var(--color-poison);
 }
 @keyframes fct-up {
 	0% {

@@ -24,10 +24,10 @@
 
 	/* Pixel-art border frame */
 	&::before {
-		content: '';
+		content: "";
 		position: absolute;
 		inset: 0;
-		border: 0.5rem ridge var(--color-border-card, #53b5a8);
+		border: 0.5rem ridge var(--color-border-card);
 		border-image-source: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAA7ElEQVRYhe2YMQ6DMAxFcwBGRtaeoFUv0K2qOAa36NYDVmLjMmHB0VfqEJbG3xKRvkTiAE+OnYBD2FrfDdFSAVvfDfH7vpsqQQnMMk9xmad0jWOacJ4o79fGVSgEEsPnda1qbx7a8mdifxcIJ7aKm6qHBOZxuTURQsm7i0Djc/y7fAHhYEsgTCYqD6lZRrVk1h6iAZIYoglqOg/RAflZMtwLKDZGOg+dQe0OiO60t8oyutP+/B5yF9R0QH6yTEiplgxJW+jQv30urHagJ0v22n2lSkjyEF196EjRqlRK0cowaNfmaLYfGOuyHjKsYnCffLyABLkAAAAASUVORK5CYII=);
 		border-image-repeat: repeat;
 		border-image-slice: 6 6 6 6;
@@ -48,7 +48,7 @@
 	flex-direction: column;
 	width: 100%;
 	height: 100%;
-	background: var(--color-bg-card, #1a1d1e);
+	background: var(--color-bg-card);
 	overflow: hidden;
 }
 
@@ -61,11 +61,11 @@
 	flex: 0 0 55%;
 	margin: 0;
 	overflow: hidden;
-	background: var(--color-bg-primary, #1e1e1e);
+	background: var(--color-bg-primary);
 
 	/* Subtle vignette */
 	&::after {
-		content: '';
+		content: "";
 		position: absolute;
 		inset: 0;
 		background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.4) 100%);
@@ -98,8 +98,8 @@
 	font-family: var(--font-ui);
 	font-size: 1rem;
 	font-weight: 700;
-	color: var(--color-text-inverse, #111);
-	background: var(--color-gold, #d4a853);
+	color: var(--color-text-inverse);
+	background: var(--color-gold);
 	border-radius: 50%;
 	box-shadow:
 		0 2px 4px rgba(0, 0, 0, 0.4),
@@ -109,8 +109,8 @@
 
 /* Red energy when not playable */
 .Card[disabled] .Card-energy {
-	background: var(--color-health-low, #8b3a3a);
-	color: var(--color-text-primary, #eee);
+	background: var(--color-health-low);
+	color: var(--color-text-primary);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -128,31 +128,31 @@
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
-	color: var(--color-text-primary, #eee);
-	background: var(--color-card-skill, rgba(45, 50, 55, 0.9));
-	border-radius: var(--radius-badge, 0.3rem);
+	color: var(--color-text-primary);
+	background: var(--color-card-skill);
+	border-radius: var(--radius-badge);
 	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 /* Type-specific colors */
 .Card.attack .Card-type,
 .Card[data-card-type="attack"] .Card-type {
-	background: var(--color-card-attack, rgba(100, 45, 45, 0.9));
+	background: var(--color-card-attack);
 }
 
 .Card.skill .Card-type,
 .Card[data-card-type="skill"] .Card-type {
-	background: var(--color-card-skill, rgba(45, 55, 70, 0.9));
+	background: var(--color-card-skill);
 }
 
 .Card.power .Card-type,
 .Card[data-card-type="power"] .Card-type {
-	background: var(--color-card-power, rgba(45, 70, 70, 0.9));
+	background: var(--color-card-power);
 }
 
 .Card.status .Card-type,
 .Card[data-card-type="status"] .Card-type {
-	background: var(--color-card-status, rgba(70, 65, 45, 0.9));
+	background: var(--color-card-status);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -167,24 +167,16 @@
 	font-weight: 600;
 	line-height: 1.2;
 	text-align: center;
-	color: var(--color-text-primary, #eee);
-	background: linear-gradient(
-		180deg,
-		var(--color-bg-tertiary, #2d2d2d) 0%,
-		var(--color-bg-secondary, #252526) 100%
-	);
+	color: var(--color-text-primary);
+	background: linear-gradient(180deg, var(--color-bg-tertiary) 0%, var(--color-bg-secondary) 100%);
 	border-top: 1px solid rgba(255, 255, 255, 0.1);
 	border-bottom: 1px solid rgba(0, 0, 0, 0.3);
 }
 
 /* Gold accent for attack cards */
 .Card.attack .Card-name {
-	background: linear-gradient(
-		180deg,
-		var(--color-card-attack, #4a2828) 0%,
-		oklch(0.25 0.08 25) 100%
-	);
-	color: var(--color-gold-bright, #e8c36a);
+	background: linear-gradient(180deg, var(--color-card-attack) 0%, oklch(0.25 0.08 25) 100%);
+	color: var(--color-gold-bright);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -202,8 +194,8 @@
 	font-size: 0.7rem;
 	line-height: 1.35;
 	text-align: center;
-	color: var(--color-text-primary, #ddd);
-	background: var(--color-bg-card, #1a1d1e);
+	color: var(--color-text-primary);
+	background: var(--color-bg-card);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -214,7 +206,7 @@
 	display: none; /* Hidden by default, shown when stats needed */
 	padding: 0.2rem 0.4rem;
 	font-size: 0.6rem;
-	background: var(--color-bg-secondary, #252526);
+	background: var(--color-bg-secondary);
 	border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -238,8 +230,8 @@
 }
 
 .Card.is-playable:hover::before {
-	border-color: var(--color-gold, #d4a853);
-	box-shadow: 0 0 1rem var(--color-gold-dim, rgba(212, 168, 83, 0.4));
+	border-color: var(--color-gold);
+	box-shadow: 0 0 1rem var(--color-gold-dim);
 }
 
 /* Disabled/unplayable card */
@@ -262,8 +254,8 @@
 
 /* Upgraded card glow */
 .Card.is-upgraded::before {
-	border-color: var(--color-lightblue, #9fd5e8);
-	box-shadow: 0 0 1.2rem var(--color-lightblue, rgba(159, 213, 232, 0.5));
+	border-color: var(--color-lightblue);
+	box-shadow: 0 0 1.2rem var(--color-lightblue);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -341,8 +333,8 @@
 }
 
 .Cards--withUpgrades .CardBox.is-flipped .Card.is-upgraded::before {
-	border-color: var(--color-lightblue, #9fd5e8);
-	box-shadow: 0 0 1.5rem var(--color-lightblue, rgba(159, 213, 232, 0.5));
+	border-color: var(--color-lightblue);
+	box-shadow: 0 0 1.5rem var(--color-lightblue);
 }
 
 .Cards--withUpgrades .Card.is-upgraded {
@@ -366,13 +358,27 @@
 }
 
 /* Fan rotation based on position */
-.Hand .Card:nth-child(1) { transform: rotate(-6deg); }
-.Hand .Card:nth-child(2) { transform: rotate(-3deg); }
-.Hand .Card:nth-child(3) { transform: rotate(0deg); }
-.Hand .Card:nth-child(4) { transform: rotate(3deg); }
-.Hand .Card:nth-child(5) { transform: rotate(6deg); }
-.Hand .Card:nth-child(6) { transform: rotate(9deg); }
-.Hand .Card:nth-child(7) { transform: rotate(12deg); }
+.Hand .Card:nth-child(1) {
+	transform: rotate(-6deg);
+}
+.Hand .Card:nth-child(2) {
+	transform: rotate(-3deg);
+}
+.Hand .Card:nth-child(3) {
+	transform: rotate(0deg);
+}
+.Hand .Card:nth-child(4) {
+	transform: rotate(3deg);
+}
+.Hand .Card:nth-child(5) {
+	transform: rotate(6deg);
+}
+.Hand .Card:nth-child(6) {
+	transform: rotate(9deg);
+}
+.Hand .Card:nth-child(7) {
+	transform: rotate(12deg);
+}
 
 /* Reset rotation on hover */
 .Hand .Card.is-playable:hover {

@@ -62,7 +62,7 @@ img-sprite {
 
 		&:hover {
 			img-sprite {
-				border: 1px solid var(--yellow);
+				border: 1px solid var(--color-gold);
 			}
 		}
 	}
