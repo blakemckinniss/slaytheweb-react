@@ -380,7 +380,12 @@ function RoomEditor({room, monsters, game, onAddMonster, onCreateTestRoom, onUpd
 				<h3>Add Monster</h3>
 				<div className="form-group">
 					<label htmlFor="new-monster-hp">HP</label>
-					<input id="new-monster-hp" type="number" value={newMonsterHp} onChange={(e) => setNewMonsterHp(Number(e.target.value))} />
+					<input
+						id="new-monster-hp"
+						type="number"
+						value={newMonsterHp}
+						onChange={(e) => setNewMonsterHp(Number(e.target.value))}
+					/>
 					<button type="button" className="Button" onClick={() => onAddMonster(newMonsterHp)}>
 						Add Monster
 					</button>
