@@ -117,7 +117,7 @@ function CommandInterface({game, onRunAction, freeMapNav, onToggleFreeMapNav, on
 				}
 			})
 		}
-	}, [output])
+	}, [])
 
 	const markAsCheat = () => {
 		game.enqueue({type: 'setDidCheat'})

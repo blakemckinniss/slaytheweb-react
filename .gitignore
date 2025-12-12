@@ -15,6 +15,7 @@ dev-dist/
 docs/
 .vercel/
 .astro/
+.next/
 .env.local
 .cursor/
 .claude/

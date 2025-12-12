@@ -1,12 +1,12 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.2.5/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.3.8/schema.json",
 	"vcs": {
 		"enabled": true,
 		"clientKind": "git",
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["src/**/*", "test/**/*", "*.{md,json}"],
+		"includes": ["src/**/*", "app/**/*", "tests/**/*", "*.{md,json,ts,tsx}"],
 		"ignoreUnknown": true
 	},
 	"formatter": {
@@ -36,18 +36,5 @@
 			"bracketSpacing": false
 		}
 	},
-	"assist": { "actions": { "source": { "organizeImports": "on" } } },
-	"overrides": [
-		{
-			"includes": ["src/ui/**/*.astro"],
-			"linter": {
-				"rules": {
-					"correctness": {
-						"noUnusedVariables": "off",
-						"noUnusedImports": "off"
-					}
-				}
-			}
-		}
-	]
+	"assist": { "actions": { "source": { "organizeImports": "on" } } }
 }

@@ -1,17 +1,15 @@
 ---
-import Layout from '../layouts/Layout.astro'
 import '../styles/index.css'
 import {bosses, elites, monsters} from '../../content/monster-rooms.js'
 import {animalSprites, itemSprites, monsterSprites, rogueSprites, tileSprites} from '../../utils/sprites.js'
-import {Monster} from '../components/player.js'
 
-const tiers = [
+const _tiers = [
 	{name: 'Monsters', data: monsters},
 	{name: 'Elites', data: elites},
 	{name: 'Bosses', data: bosses},
 ]
 
-const allSprites = [
+const _allSprites = [
 	{name: 'Monsters', sheet: 'monsters', data: monsterSprites},
 	{name: 'Animals', sheet: 'animals', data: animalSprites},
 	{name: 'Rogues', sheet: 'rogues', data: rogueSprites},
@@ -19,7 +17,7 @@ const allSprites = [
 	{name: 'Tiles', sheet: 'tiles', data: tileSprites},
 ]
 
-const gameState = {
+const _gameState = {
 	player: {
 		powers: {vulnerable: 0, weak: 0, strength: 0, poison: 0, regen: 0},
 	},
