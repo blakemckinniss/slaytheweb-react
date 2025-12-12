@@ -1,4 +1,4 @@
-# Slay the web API design
+# Pandora API design
 
 ## Core architecture (current)
 

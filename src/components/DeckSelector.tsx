@@ -45,7 +45,7 @@ export function DeckSelector({onSelectDeck}: DeckSelectorProps) {
 		// Load custom decks from localStorage
 		if (typeof window !== 'undefined') {
 			try {
-				const saved = localStorage.getItem('slaytheweb-decks')
+				const saved = localStorage.getItem('pandora-decks')
 				if (saved) {
 					setCustomDecks(JSON.parse(saved))
 				}

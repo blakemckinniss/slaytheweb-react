@@ -139,7 +139,9 @@
 .Card-type {
 	margin: -0.75rem auto 0;
 	padding: 2px 5px 4px;
-	font-family: "heliotrope_4_caps", sans-serif;
+	font-family: var(--font-display);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
 	font-feature-settings: "ss10";
 	font-size: 0.75rem;
 	background: hsl(191.3, 33.3%, 18.8%);

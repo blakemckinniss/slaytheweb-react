@@ -62,7 +62,7 @@ On `state.player` we have you, the player. This object describes the health, pow
 Every game evolves around and in a dungeon. A dungeon consists of a graph (think a 2d array with rows and columns, or positions and nodes, or floors and rooms).
 There are different types of rooms. Like Monster and Campfire. One day there'll be more like Merchant and Treasure or a "random" room.
 
-To be able to navigate a dungeon, we have the concept of a `Map`. It takes a `Dungeon` and renders the UI. Check https://slaytheweb.cards/map-demo.html. I'm biased but it's kind of cool.
+To be able to navigate a dungeon, we have the concept of a `Map`. It takes a `Dungeon` and renders the UI.
 
 #### Monsters
 
@@ -127,7 +127,7 @@ See [sounds.ts](src/lib/sounds.ts) using the Web Audio API.
 
 ## Backend
 
-With the integration of https://github.com/oskarrough/slaytheweb-backend in `game/backend.js`, you can choose to save your current run state in the Slay the Web database. Nothing but game state & date is stored. All runs are visible on `stats.html`.
+The backend module in `game/backend.ts` provides optional run state persistence. Configure your own backend API endpoint in the `apiUrl` constant.
 
 ## Footnotes
 

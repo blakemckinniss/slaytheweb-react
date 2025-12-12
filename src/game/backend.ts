@@ -3,7 +3,7 @@ import type {Game} from '@/game'
 import type {Dungeon, Player, State} from '@/types'
 import {setToArray} from '@/utils'
 
-const apiUrl = 'https://api.slaytheweb.cards/api/runs'
+const apiUrl = 'https://api.pandora.cards/api/runs'
 
 export interface MinifiedState {
 	createdAt: number

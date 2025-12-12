@@ -2,9 +2,9 @@
 	"name": "pandora",
 	"version": "0.25.0",
 	"license": "AGPL-3.0-or-later",
-	"homepage": "https://slaytheweb.cards",
-	"repository": "https://github.com/oskarrough/slaytheweb",
-	"bugs": "https://github.com/oskarrough/slaytheweb/issues",
+	"homepage": "https://pandora.cards",
+	"repository": "https://github.com/jinx/pandora",
+	"bugs": "https://github.com/jinx/pandora/issues",
 	"private": true,
 	"scripts": {
 		"dev": "next dev",

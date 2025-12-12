@@ -15,20 +15,6 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
 				<link rel="icon" type="image/png" href="/images/favicons/favicon-512.png" sizes="512x512" />
 				<link rel="shortcut icon" href="/images/favicons/favicon.ico" />
 				<link rel="apple-touch-icon" href="/images/favicon-512.png" />
-				<link
-					rel="preload"
-					href="https://assets.slaytheweb.cards/fonts/heliotrope/heliotrope_4_regular.woff2"
-					as="font"
-					type="font/woff2"
-					crossOrigin="anonymous"
-				/>
-				<link
-					rel="preload"
-					href="https://assets.slaytheweb.cards/fonts/heliotrope/heliotrope_4_bold.woff2"
-					as="font"
-					type="font/woff2"
-					crossOrigin="anonymous"
-				/>
 			</head>
 			<body>{children}</body>
 		</html>

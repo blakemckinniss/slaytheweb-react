@@ -25,14 +25,10 @@ export default function CollectionPage() {
 				<p>Would you like to create your own card? Or tune an existing one?</p>
 				<p>
 					This game is{' '}
-					<a href="https://github.com/oskarrough/slaytheweb" rel="noreferrer" target="_blank">
-						is open source
+					<a href="https://github.com/jinx/pandora" rel="noreferrer" target="_blank">
+						open source
 					</a>
-					. You can change any part of the game. If you like, there&apos;s a chat on{' '}
-					<a href="https://matrix.to/#/#slaytheweb:matrix.org" rel="noreferrer" target="_blank">
-						#slaytheweb:matrix.org
-					</a>{' '}
-					and I&apos;ll help you get started.
+					. You can change any part of the game.
 				</p>
 			</div>
 

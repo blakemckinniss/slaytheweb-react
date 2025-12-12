@@ -58,7 +58,7 @@
 .RoomCard-type {
 	margin: 0.25rem 0;
 	padding: 2px 8px 4px;
-	font-family: "heliotrope_4_caps", sans-serif;
+	font-family: var(--font-display);
 	font-feature-settings: "ss10";
 	font-size: 0.7rem;
 	text-transform: uppercase;

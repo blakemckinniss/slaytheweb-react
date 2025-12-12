@@ -7,7 +7,7 @@ export interface Deck {
 	custom?: boolean
 }
 
-const STORAGE_KEY = 'slaytheweb_custom_decks'
+const STORAGE_KEY = 'pandora_custom_decks'
 
 /**
  * Get all custom decks from localStorage
