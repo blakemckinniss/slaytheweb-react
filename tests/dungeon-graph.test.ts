@@ -52,7 +52,7 @@ describe('Dungeon Graph', () => {
 			row
 				.filter((n) => n.type)
 				.forEach((node) => {
-					if (index > 2) {
+					if (index > 2 && node.type) {
 						expect(roomTypes.includes(node.type)).toBe(true)
 					}
 				})

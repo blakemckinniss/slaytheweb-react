@@ -3,25 +3,26 @@ import actions from '@/game/actions.js'
 import Dungeon from '@/game/dungeon.js'
 import {Monster} from '@/game/monster.js'
 import {MonsterRoom} from '@/game/rooms.js'
+import type {State} from '@/types'
 
 const a = actions
 
 describe('AI', () => {
-	let context: {state: any}
+	let context: {state: State}
 
 	// Each test gets a fresh game state with a dungeon set up.
 	// Prepare a dungeon with a test monster and set starting floor to 1.
 	beforeEach(() => {
 		let state = a.createNewState()
 		state = a.setDungeon(state, Dungeon({width: 3, height: 1}))
-		state.dungeon.y = 1
-		state.dungeon.graph[1][0].room = MonsterRoom(Monster({intents: [{block: 7}, {damage: 10}, {damage: 10}]}))
+		state.dungeon!.y = 1
+		state.dungeon!.graph[1][0].room = MonsterRoom(Monster({intents: [{block: 7}, {damage: 10}, {damage: 10}]}))
 		context = {state}
 	})
 
 	const defaultHp = 72
 
-	const monster = (state) => state.dungeon.graph[1][0].room.monsters[0]
+	const monster = (state: State) => state.dungeon!.graph[1]![0]!.room!.monsters![0]!
 
 	test('monster cycles through intents on its turn', () => {
 		let {state} = context
@@ -54,7 +55,7 @@ describe('AI', () => {
 	test('monsters can do several things at once', () => {
 		const {state} = context
 		// Overwrite monster to gain block and damage in same turn.
-		state.dungeon.graph[1][0].room.monsters[0].intents = [{block: 5, damage: 6}]
+		state.dungeon!.graph[1]![0]!.room!.monsters![0]!.intents = [{block: 5, damage: 6}]
 		const nextTurn = a.endTurn(state)
 		expect(nextTurn.player.currentHealth).toBe(defaultHp - 6)
 		expect(monster(nextTurn).block).toBe(5)
@@ -65,7 +66,7 @@ describe('AI', () => {
 
 		// Overwrite monster to deal vulnerable every turn.
 		const testMonster = Monster({intents: [{vulnerable: 2}]})
-		state.dungeon.graph[1][0].room.monsters[0] = testMonster
+		state.dungeon!.graph[1]![0]!.room!.monsters![0]! = testMonster
 
 		state = a.endTurn(state)
 		expect(state.player.powers.vulnerable).toBe(2)
@@ -78,7 +79,7 @@ describe('AI', () => {
 	test('two monsters both do damage in same turn', () => {
 		const {state} = context
 		const intents = [{damage: 10}]
-		state.dungeon.graph[1][0].room = MonsterRoom(Monster({intents}), Monster({intents}))
+		state.dungeon!.graph[1][0].room = MonsterRoom(Monster({intents}), Monster({intents}))
 		expect(state.player.currentHealth).toBe(defaultHp)
 		const nextState = a.endTurn(state)
 		expect(nextState.player.currentHealth).toBe(52)
@@ -98,7 +99,7 @@ describe('AI', () => {
 
 	test('when multiple monsters attack in same turn, player block is removed between each', () => {
 		const {state} = context
-		state.dungeon.graph[1][0].room.monsters = [
+		state.dungeon!.graph[1]![0]!.room!.monsters = [
 			Monster({intents: [{damage: 8}]}),
 			Monster({intents: [{damage: 6}]}),
 			Monster({intents: [{damage: 4}]}),

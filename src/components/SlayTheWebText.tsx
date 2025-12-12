@@ -105,7 +105,7 @@ export function SlayTheWebText() {
 			</h2>
 			<div className="Targets-group">
 				{room.monsters?.map((monster, i) => (
-					<Monster key={i} model={monster} gameState={state} />
+					<Monster key={i} model={monster} index={i} />
 				))}
 			</div>
 
@@ -144,7 +144,7 @@ export function SlayTheWebText() {
 			<h2>Discard Pile ({state.discardPile.length})</h2>
 			<Cards cards={state.discardPile} gameState={state} />
 
-			<SlayMap dungeon={state.dungeon} onSelect={move} />
+			<SlayMap dungeon={state.dungeon} x={state.dungeon.x} y={state.dungeon.y} onSelect={move} />
 		</div>
 	)
 }

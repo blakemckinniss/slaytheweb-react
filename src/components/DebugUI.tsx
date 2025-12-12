@@ -433,7 +433,8 @@ function MonsterEditor({monster, index, game, onUpdate}: MonsterEditorProps) {
 					onClick={() => {
 						game.state = produce(game.state, (draft: State) => {
 							const room = getCurrRoom(draft)
-							room.monsters?.[index].currentHealth = setHp
+							const monster = room.monsters?.[index]
+							if (monster) monster.currentHealth = setHp
 						})
 						onUpdate()
 					}}

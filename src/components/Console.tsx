@@ -275,6 +275,7 @@ function CommandInterface({
 		}),
 		clear: () => {
 			setOutput([])
+			return undefined
 		},
 	}
 

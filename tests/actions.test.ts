@@ -6,27 +6,27 @@ import {canPlay} from '@/game/conditions.js'
 import {Monster} from '@/game/monster.js'
 import {MonsterRoom} from '@/game/rooms.js'
 import {getCurrRoom, getRoomTargets, isCurrRoomCompleted} from '@/game/utils-state.js'
+import type {Card, Monster as MonsterType, State} from '@/types'
 
 const a = actions
 
 describe('Actions', () => {
-	let context: {state: any}
+	let context: {state: State}
 
 	// Each test gets a fresh game state with a dungeon set up.
 	beforeEach(() => {
 		let state = a.createNewState()
 		state = a.setDungeon(state, createTestDungeon())
-		state.dungeon.y = 1
+		state.dungeon!.y = 1
 		context = {state}
 	})
 
 	test('new game state is ok', () => {
 		const {state} = context
-		expect(state.dungeon.graph.length > 0).toBe(true) // 'we have a dungeon'
-		delete state.dungeon // deleting for rest of test because can't deepequal ids
-		delete state.createdAt
-		delete state.endedAt
-		expect(state).toEqual({
+		expect(state.dungeon!.graph.length > 0).toBe(true) // 'we have a dungeon'
+		// Extract properties without dungeon/createdAt/endedAt for comparison
+		const {dungeon: _d, createdAt: _c, endedAt: _e, ...stateWithoutDungeon} = state
+		expect(stateWithoutDungeon).toEqual({
 			won: false,
 			turn: 1,
 			deck: [],
@@ -55,7 +55,7 @@ describe('Actions', () => {
 
 	test('starter deck is shuffled', () => {
 		const {state} = context
-		const getNames = (arr) => arr.map((card) => card.name)
+		const getNames = (arr: Card[]) => arr.map((card: Card) => card.name)
 		const newState = a.addStarterDeck(state)
 
 		// Check drawPile is not in the same order as deck
@@ -86,7 +86,7 @@ describe('Actions', () => {
 	})
 
 	test('recycling the discard pile is shuffled', () => {
-		const getIds = (arr) => arr.map((card) => card.id)
+		const getIds = (arr: Card[]) => arr.map((card: Card) => card.id)
 		let {state} = context
 		state = a.addStarterDeck(state)
 		state = a.drawCards(state)
@@ -98,10 +98,10 @@ describe('Actions', () => {
 	test('getTargets utility works', () => {
 		const {state} = context
 		let room = getCurrRoom(state)
-		expect(getRoomTargets(state, 'enemy0')[0]).toEqual(room.monsters[0])
-		state.dungeon.y = 2
+		expect(getRoomTargets(state, 'enemy0')[0]).toEqual(room.monsters![0])
+		state.dungeon!.y = 2
 		room = getCurrRoom(state)
-		expect(getRoomTargets(state, 'enemy1')[0]).toEqual(room.monsters[1])
+		expect(getRoomTargets(state, 'enemy1')[0]).toEqual(room.monsters![1])
 		expect(() => getRoomTargets(state, 'doesntexist')).toThrow()
 		expect(getRoomTargets(state, 'player')[0]).toEqual(state.player)
 		expect(getRoomTargets(state, 'player0')[0]).toEqual(state.player)
@@ -144,7 +144,7 @@ describe('Actions', () => {
 	test('initial rooms monster hp is STILL as expected', () => {
 		const {state} = context
 		expect(getRoomTargets(state, 'enemy0')[0].currentHealth).toBe(42)
-		expect(state.dungeon.graph[1][0].room.monsters[0].currentHealth).toBe(42) // 'this is the same'
+		expect(state.dungeon!.graph[1]![0]!.room!.monsters![0]!.currentHealth).toBe(42) // 'this is the same'
 	})
 
 	test('can play a strike card from hand and see the effects on state', () => {
@@ -154,7 +154,7 @@ describe('Actions', () => {
 		const card = createCard('Strike')
 		const state2 = a.playCard(state, {target: 'enemy0', card})
 		expect(getRoomTargets(state, 'enemy0')[0].currentHealth).toBe(originalHealth)
-		expect(getRoomTargets(state2, 'enemy0')[0].currentHealth).toBe(originalHealth - card.damage)
+		expect(getRoomTargets(state2, 'enemy0')[0].currentHealth).toBe(originalHealth - card.damage!)
 	})
 
 	test('weak makes you deal 25% less damage', () => {
@@ -174,7 +174,7 @@ describe('Actions', () => {
 		const {state} = context
 		expect(getRoomTargets(state, 'player')[0].currentHealth).toBe(72)
 
-		expect(getRoomTargets(state, 'enemy0')[0].intents[1]).toEqual({damage: 10}) // 'second turn monster will deal 10 damage'
+		expect((getRoomTargets(state, 'enemy0')[0] as MonsterType).intents[1]).toEqual({damage: 10}) // 'second turn monster will deal 10 damage'
 
 		let nextState = a.endTurn(state)
 		nextState = a.setPower(nextState, {target: 'enemy0', power: 'weak', amount: 1})
@@ -334,9 +334,9 @@ describe('Actions', () => {
 		const card = createCard('Bash')
 		state.player.currentEnergy = 999
 		state = a.playCard(state, {target: 'enemy0', card})
-		expect(getRoomTargets(state, 'enemy0')[0].powers.vulnerable).toBe(card.powers.vulnerable)
+		expect(getRoomTargets(state, 'enemy0')[0].powers.vulnerable).toBe(card.powers!.vulnerable)
 		state = a.playCard(state, {target: 'enemy0', card})
-		expect(getRoomTargets(state, 'enemy0')[0].powers.vulnerable).toBe(card.powers.vulnerable * 2)
+		expect(getRoomTargets(state, 'enemy0')[0].powers.vulnerable).toBe(card.powers!.vulnerable! * 2)
 	})
 
 	test('Regen power stacks', () => {
@@ -344,19 +344,19 @@ describe('Actions', () => {
 		const card = createCard('Flourish')
 		state.player.currentEnergy = 999
 		state = a.playCard(state, {target: 'player', card})
-		expect(state.player.powers.regen).toBe(card.powers.regen) // 'regen applied once'
+		expect(state.player.powers.regen).toBe(card.powers!.regen) // 'regen applied once'
 		state = a.playCard(state, {target: 'player', card})
-		expect(state.player.powers.regen).toBe(card.powers.regen * 2) // 'regen applied twice'
+		expect(state.player.powers.regen).toBe(card.powers!.regen! * 2) // 'regen applied twice'
 	})
 
 	test('Flourish card adds a healing "regen" buff', () => {
 		const {state} = context
 		const flourish = createCard('Flourish')
-		expect(flourish.powers.regen).toBe(5) // 'card has regen power'
+		expect(flourish.powers!.regen).toBe(5) // 'card has regen power'
 		expect(state.player.currentHealth).toBe(72)
 		let state2 = a.playCard(state, {target: 'player', card: flourish})
 
-		expect(state2.player.powers.regen).toBe(flourish.powers.regen) // 'regen is applied to player'
+		expect(state2.player.powers.regen).toBe(flourish.powers!.regen) // 'regen is applied to player'
 		state2 = a.endTurn(state2)
 		expect(state2.player.currentHealth).toBe(72) // 'it doesnt go above max hp'
 		expect(state2.player.powers.regen).toBe(4) // 'stacks go down'
@@ -367,16 +367,16 @@ describe('Actions', () => {
 
 	test('target "allEnemies" works for damage as well as power', () => {
 		const {state} = context
-		state.dungeon.y++
+		state.dungeon!.y++
 		const room = getCurrRoom(state)
-		expect(room.monsters.length).toBe(2) // 'we have two enemies'
-		expect(room.monsters[0].currentHealth).toBe(24)
-		expect(room.monsters[1].currentHealth).toBe(13)
-		expect(room.monsters[0].powers.vulnerable && room.monsters[1].powers.vulnerable).toBeFalsy() // 'none are vulnerable'
+		expect(room.monsters!.length).toBe(2) // 'we have two enemies'
+		expect(room.monsters![0].currentHealth).toBe(24)
+		expect(room.monsters![1].currentHealth).toBe(13)
+		expect(room.monsters![0].powers.vulnerable && room.monsters![1].powers.vulnerable).toBeFalsy() // 'none are vulnerable'
 		const card = createCard('Thunderclap')
 		const nextState = a.playCard(state, {card})
-		expect(getRoomTargets(nextState, 'enemy0')[0].currentHealth).toBe(24 - card.damage)
-		expect(getRoomTargets(nextState, 'enemy1')[0].currentHealth).toBe(13 - card.damage)
+		expect(getRoomTargets(nextState, 'enemy0')[0].currentHealth).toBe(24 - card.damage!)
+		expect(getRoomTargets(nextState, 'enemy1')[0].currentHealth).toBe(13 - card.damage!)
 		expect(getRoomTargets(nextState, 'enemy0')[0].powers.vulnerable).toBe(1)
 		expect(getRoomTargets(nextState, 'enemy1')[0].powers.vulnerable).toBe(1)
 	})
@@ -387,7 +387,7 @@ describe('Actions', () => {
 		state = a.addStarterDeck(state)
 		state = a.drawCards(state)
 		const room = MonsterRoom(Monster(), Monster({hp: 20}))
-		room.monsters.forEach((monster) => (monster.currentHealth = 0))
+		room.monsters!.forEach((monster) => (monster.currentHealth = 0))
 		const card = createCard('Strike')
 		expect(state.deck.length).toBe(10)
 		// act
@@ -414,7 +414,7 @@ describe('Actions', () => {
 	test('summer of sam card gains 1 life', () => {
 		const {state} = context
 		const card = createCard('Summer of Sam')
-		expect(card.actions.length).toBe(2) // 'card has "actions"'
+		expect(card.actions!.length).toBe(2) // 'card has "actions"'
 		expect(state.player.maxHealth).toBe(72)
 		const state2 = a.playCard(state, {target: 'player', card})
 		expect(state2.player.currentHealth).toBe(72) // 'gain 1 life'
@@ -428,7 +428,7 @@ describe('Actions', () => {
 	test('vulnerable is working', () => {
 		const {state} = context
 		state.player.powers.vulnerable = 1
-		getRoomTargets(state, 'enemy0')[0].intents = [{damage: 10}]
+		;(getRoomTargets(state, 'enemy0')[0] as MonsterType).intents = [{damage: 10}]
 		const newState = a.endTurn(state)
 		expect(newState.player.currentHealth).toBe(72 - 15)
 	})
@@ -442,9 +442,9 @@ describe('Actions', () => {
 		const {state} = context
 		const clash = createCard('Clash')
 
-		// It has the righ condition.
-		expect(clash.conditions[0].type).toBe('onlyType')
-		expect(clash.conditions[0].cardType).toBe('attack')
+		// It has the right condition.
+		expect(clash.conditions![0].type).toBe('onlyType')
+		expect(clash.conditions![0].cardType).toBe('attack')
 
 		expect(canPlay(state, clash)).toBe(false) // 'can not play because not in hand'
 
@@ -507,7 +507,7 @@ describe('Actions', () => {
 
 		// Verify the drawPile is shuffled (not in the same order as deck)
 		// Note: This could occasionally fail if the shuffle happens to return the same order
-		const getIds = (arr) => arr.map((card) => card.id)
+		const getIds = (arr: Card[]) => arr.map((card: Card) => card.id)
 		expect(getIds(newState.deck)).not.toEqual(getIds(newState.drawPile))
 	})
 })

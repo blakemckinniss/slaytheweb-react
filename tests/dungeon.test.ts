@@ -11,7 +11,7 @@ const a = actions
 describe('Dungeon', () => {
 	test('can create rooms with many monsters', () => {
 		const room = MonsterRoom(Monster(), Monster())
-		expect(room.monsters.length).toBe(2)
+		expect(room.monsters!.length).toBe(2)
 	})
 
 	test('can create a dungeon', () => {
@@ -23,28 +23,28 @@ describe('Dungeon', () => {
 		const dungeon = Dungeon()
 		let state = a.createNewState()
 		state = a.setDungeon(state, dungeon)
-		expect(state.dungeon.id).toEqual(dungeon.id) // 'setting dungeon works'
+		expect(state.dungeon!.id).toEqual(dungeon.id) // 'setting dungeon works'
 	})
 
 	test('we know when a monster room is won', () => {
 		let state = a.createNewState()
 		state = a.setDungeon(state, createTestDungeon())
-		state.dungeon.y = 1
+		state.dungeon!.y = 1
 		expect(isCurrRoomCompleted(state)).toBe(false)
-		getCurrRoom(state).monsters[0].currentHealth = 0
+		getCurrRoom(state).monsters![0].currentHealth = 0
 		expect(isCurrRoomCompleted(state)).toBe(true)
 	})
 
 	test('we know when a monster room with many monsters is completed', () => {
 		let state = a.createNewState()
 		state = a.setDungeon(state, Dungeon({height: 1, width: 1}))
-		state.dungeon.graph[1][0].room = MonsterRoom(Monster(), Monster())
-		state.dungeon.y = 1
+		state.dungeon!.graph[1][0]!.room = MonsterRoom(Monster(), Monster())
+		state.dungeon!.y = 1
 		expect(isCurrRoomCompleted(state)).toBe(false)
 		expect(isDungeonCompleted(state)).toBe(false)
-		getCurrRoom(state).monsters[0].currentHealth = 0
+		getCurrRoom(state).monsters![0].currentHealth = 0
 		expect(isCurrRoomCompleted(state)).toBe(false) // 'one more to kill'
-		getCurrRoom(state).monsters[1].currentHealth = 0
+		getCurrRoom(state).monsters![1].currentHealth = 0
 		expect(isCurrRoomCompleted(state)).toBe(true)
 	})
 
@@ -53,12 +53,12 @@ describe('Dungeon', () => {
 	test('we can navigate a dungeon', () => {
 		let state = a.createNewState()
 		state = a.setDungeon(state, Dungeon())
-		expect(state.dungeon.x).toBe(0)
-		expect(state.dungeon.y).toBe(0)
+		expect(state.dungeon!.x).toBe(0)
+		expect(state.dungeon!.y).toBe(0)
 		// Go through the next room.
 		const nextState = a.move(state, {move: {x: 0, y: 1}})
-		expect(nextState.dungeon.x).toBe(0)
-		expect(nextState.dungeon.y).toBe(1)
+		expect(nextState.dungeon!.x).toBe(0)
+		expect(nextState.dungeon!.y).toBe(1)
 	})
 
 	test('paths persist independently of graph mutations', () => {

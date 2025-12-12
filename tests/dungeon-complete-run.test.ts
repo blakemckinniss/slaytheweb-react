@@ -14,19 +14,19 @@ describe('Dungeon Complete Run', () => {
 		state = a.iddqd(state)
 		state = a.drawCards(state)
 
-		expect(state.dungeon.y).toBe(0)
-		expect(state.dungeon.x).toBe(0)
+		expect(state.dungeon!.y).toBe(0)
+		expect(state.dungeon!.x).toBe(0)
 
 		const totalFloors = dungeon.graph.length
 
 		for (let floorIndex = 1; floorIndex < totalFloors; floorIndex++) {
 			state = a.move(state, {move: {x: 0, y: floorIndex}})
-			expect(state.dungeon.y).toBe(floorIndex)
+			expect(state.dungeon!.y).toBe(floorIndex)
 
 			const room = getCurrRoom(state)
 
 			if (room.type === 'monster') {
-				expect(room.monsters.length > 0).toBe(true)
+				expect(room.monsters!.length > 0).toBe(true)
 
 				let turnCount = 0
 				const maxTurns = 100
@@ -37,7 +37,7 @@ describe('Dungeon Complete Run', () => {
 						if (!card) break
 
 						const currentRoom = getCurrRoom(state)
-						const aliveMonsterIndex = currentRoom.monsters.findIndex((m) => m.currentHealth > 0)
+						const aliveMonsterIndex = currentRoom.monsters!.findIndex((m) => m.currentHealth > 0)
 						if (aliveMonsterIndex === -1) break
 
 						const target = card.target === 'player' ? 'player' : `enemy${aliveMonsterIndex}`
@@ -56,14 +56,14 @@ describe('Dungeon Complete Run', () => {
 				expect(turnCount < maxTurns).toBe(true)
 
 				const currentRoom = getCurrRoom(state)
-				const deadMonsters = currentRoom.monsters.filter((m) => m.currentHealth <= 0)
-				expect(deadMonsters.length).toBe(currentRoom.monsters.length)
+				const deadMonsters = currentRoom.monsters!.filter((m) => m.currentHealth <= 0)
+				expect(deadMonsters.length).toBe(currentRoom.monsters!.length)
 			}
 		}
 
 		expect(isDungeonCompleted(state)).toBe(true)
-		expect(state.dungeon.y).toBe(totalFloors - 1)
-		expect(state.dungeon.paths.length > 0).toBe(true)
+		expect(state.dungeon!.y).toBe(totalFloors - 1)
+		expect(state.dungeon!.paths.length > 0).toBe(true)
 		expect(state.player.currentHealth > 0).toBe(true)
 	})
 
@@ -81,17 +81,17 @@ describe('Dungeon Complete Run', () => {
 			const room = getCurrRoom(state)
 
 			if (room.type === 'monster') {
-				room.monsters.forEach((_monster, idx) => {
+				room.monsters!.forEach((_monster, idx) => {
 					state = a.setHealth(state, {target: `enemy${idx}`, amount: 0})
 				})
 			}
 
 			if (y === bossFloorIndex) {
-				const bossNode = state.dungeon.graph[bossFloorIndex][0]
+				const bossNode = state.dungeon!.graph[bossFloorIndex][0]
 				expect(bossNode.edges.length).toBe(0)
-				expect(state.dungeon.paths.length > 0).toBe(true)
-				expect(Array.isArray(state.dungeon.paths)).toBe(true)
-				state.dungeon.paths.forEach((path, _idx) => {
+				expect(state.dungeon!.paths.length > 0).toBe(true)
+				expect(Array.isArray(state.dungeon!.paths)).toBe(true)
+				state.dungeon!.paths.forEach((path, _idx) => {
 					expect(Array.isArray(path)).toBe(true) // `path ${idx} should be an array`
 				})
 			}

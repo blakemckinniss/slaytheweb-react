@@ -63,16 +63,16 @@ describe('Cards', () => {
 		// Regular upgrade path
 		const card1 = createCard('Bash', true)
 		const card2 = createCard('Bash+')
-		delete card1.id
-		delete card2.id
-		expect(card1).toEqual(card2) // 'Both upgrade paths should create identical cards'
+		const {id: _id1, ...card1WithoutId} = card1
+		const {id: _id2, ...card2WithoutId} = card2
+		expect(card1WithoutId).toEqual(card2WithoutId) // 'Both upgrade paths should create identical cards'
 
 		// Special upgrade name path
 		const succubePath1 = createCard('Succube', true)
 		const succubePath2 = createCard('High Succube+')
-		delete succubePath1.id
-		delete succubePath2.id
-		expect(succubePath1).toEqual(succubePath2) // 'Special upgrade paths should be consistent'
+		const {id: _id3, ...succube1WithoutId} = succubePath1
+		const {id: _id4, ...succube2WithoutId} = succubePath2
+		expect(succube1WithoutId).toEqual(succube2WithoutId) // 'Special upgrade paths should be consistent'
 	})
 
 	test('all upgraded card names follow conventions', () => {
