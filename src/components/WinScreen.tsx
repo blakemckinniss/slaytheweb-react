@@ -21,11 +21,6 @@ export function WinScreen({onNewGame}: WinScreenProps) {
 							Play Again
 						</button>
 					</li>
-					<li>
-						<a className="Button" href="/stats">
-							View Highscores
-						</a>
-					</li>
 				</ul>
 			</div>
 		</article>

@@ -2,14 +2,7 @@
 
 import Image from 'next/image'
 import {useCallback, useEffect, useState} from 'react'
-import {timeSince} from '@/utils'
 import {DeckSelector} from './DeckSelector'
-
-interface Run {
-	id: string
-	won: boolean
-	createdAt: number
-}
 
 interface SelectedDeck {
 	name: string
@@ -22,7 +15,6 @@ interface SplashScreenProps {
 }
 
 export function SplashScreen({onNewGame, onContinue}: SplashScreenProps) {
-	const [runs, setRuns] = useState<Run[]>([])
 	const [_selectedDeck, setSelectedDeck] = useState<SelectedDeck | null>(null)
 	const [selectingDeck, setSelectingDeck] = useState(false)
 	const [hasSavedGame, setHasSavedGame] = useState(false)
@@ -32,14 +24,6 @@ export function SplashScreen({onNewGame, onContinue}: SplashScreenProps) {
 		if (typeof window !== 'undefined') {
 			setHasSavedGame(Boolean(window.location.hash))
 		}
-
-		// Fetch runs from backend (optional)
-		fetch('https://slaytheweb.cards/api/runs')
-			.then((res) => res.json())
-			.then(({runs}) => setRuns(runs || []))
-			.catch(() => {
-				// Backend not available, that's ok
-			})
 	}, [])
 
 	const handleDeckSelected = useCallback(
@@ -49,10 +33,6 @@ export function SplashScreen({onNewGame, onContinue}: SplashScreenProps) {
 		},
 		[onNewGame],
 	)
-
-	const startDeckSelection = useCallback(() => {
-		setSelectingDeck(true)
-	}, [])
 
 	if (selectingDeck) {
 		return (
@@ -83,8 +63,6 @@ export function SplashScreen({onNewGame, onContinue}: SplashScreenProps) {
 		)
 	}
 
-	const run = runs[0]
-
 	return (
 		<article className="Splash Container Container--vcenter">
 			<Image className="Splash-spoder" src="/images/spoder.png" title="Oh hello" alt="" width={120} height={120} />
@@ -113,17 +91,12 @@ export function SplashScreen({onNewGame, onContinue}: SplashScreenProps) {
 								</button>
 							</li>
 							<li>
-								<button type="button" className="Button" onClick={startDeckSelection}>
+								<button type="button" className="Button" onClick={() => setSelectingDeck(true)}>
 									Play custom deck
 								</button>
 							</li>
 							<li>
 								<hr />
-							</li>
-							<li>
-								<a className="Button" href="/?debug&tutorial">
-									Tutorial
-								</a>
 							</li>
 							<li>
 								<a className="Button" href="/deck-builder">
@@ -135,26 +108,6 @@ export function SplashScreen({onNewGame, onContinue}: SplashScreenProps) {
 					<li>
 						<a className="Button" href="/collection">
 							Collection
-						</a>
-					</li>
-					<li>
-						<a className="Button" href="/stats">
-							Highscores
-							{run && (
-								<a className="LastRun" href={`/stats/run?id=${run.id}`}>
-									Someone {run.won ? 'won' : 'lost'} {timeSince(run.createdAt)}
-								</a>
-							)}
-						</a>
-					</li>
-					<li>
-						<a className="Button" href="/manual">
-							Manual
-						</a>
-					</li>
-					<li>
-						<a className="Button" href="/changelog">
-							Changelog
 						</a>
 					</li>
 				</ul>
