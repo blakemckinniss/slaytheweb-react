@@ -1,0 +1,257 @@
+/**
+ * Pandora Design System
+ * Dark fantasy TCG aesthetic with VSCode-dark backgrounds and muted RPG colors
+ */
+
+@import "tailwindcss";
+
+@theme {
+	/* ═══════════════════════════════════════════════════════════════════════════
+	   DARK FANTASY PALETTE - VSCode-inspired backgrounds
+	   ═══════════════════════════════════════════════════════════════════════════ */
+
+	/* Backgrounds - near-black with subtle blue undertone */
+	--color-bg-primary: oklch(0.13 0.01 250);    /* #1e1e1e - main bg */
+	--color-bg-secondary: oklch(0.16 0.01 250);  /* #252526 - panels */
+	--color-bg-tertiary: oklch(0.19 0.01 250);   /* #2d2d2d - hover */
+	--color-bg-card: oklch(0.12 0.015 250);      /* Card interior */
+	--color-bg-overlay: oklch(0.08 0.01 250 / 0.9); /* Modal backdrop */
+
+	/* ═══════════════════════════════════════════════════════════════════════════
+	   RPG ACCENT COLORS - muted, not saturated
+	   ═══════════════════════════════════════════════════════════════════════════ */
+
+	/* Gold - energy, highlights, important UI */
+	--color-gold: oklch(0.75 0.12 85);
+	--color-gold-dim: oklch(0.60 0.10 85);
+	--color-gold-bright: oklch(0.85 0.14 85);
+
+	/* Health - muted crimson */
+	--color-health: oklch(0.55 0.15 25);
+	--color-health-low: oklch(0.45 0.18 25);
+	--color-health-full: oklch(0.60 0.12 25);
+
+	/* Block - steel blue */
+	--color-block: oklch(0.55 0.08 250);
+	--color-block-bright: oklch(0.65 0.10 250);
+
+	/* Energy/Mana - subtle teal (avoiding purple per design spec) */
+	--color-energy: oklch(0.50 0.10 180);
+	--color-energy-bright: oklch(0.60 0.12 180);
+
+	/* Status effects */
+	--color-poison: oklch(0.50 0.15 145);       /* Green - poison/heal */
+	--color-vulnerable: oklch(0.55 0.12 50);    /* Orange - vulnerable */
+	--color-weak: oklch(0.50 0.08 280);         /* Pale purple - weak */
+	--color-strength: oklch(0.55 0.14 25);      /* Red - strength */
+
+	/* ═══════════════════════════════════════════════════════════════════════════
+	   TEXT COLORS
+	   ═══════════════════════════════════════════════════════════════════════════ */
+
+	--color-text-primary: oklch(0.90 0.01 85);    /* Warm off-white */
+	--color-text-secondary: oklch(0.70 0.01 250); /* Muted gray */
+	--color-text-accent: oklch(0.80 0.10 85);     /* Gold accent text */
+	--color-text-inverse: oklch(0.10 0.01 250);   /* Dark text on light */
+
+	/* ═══════════════════════════════════════════════════════════════════════════
+	   CARD TYPE COLORS - muted variants for type badges
+	   ═══════════════════════════════════════════════════════════════════════════ */
+
+	--color-card-attack: oklch(0.35 0.10 25);    /* Dark crimson */
+	--color-card-skill: oklch(0.35 0.06 250);    /* Dark steel */
+	--color-card-power: oklch(0.35 0.08 180);    /* Dark teal */
+	--color-card-status: oklch(0.35 0.06 85);    /* Dark gold */
+
+	/* ═══════════════════════════════════════════════════════════════════════════
+	   UI ELEMENT COLORS
+	   ═══════════════════════════════════════════════════════════════════════════ */
+
+	/* Borders */
+	--color-border: oklch(0.30 0.02 250);
+	--color-border-focus: var(--color-gold);
+	--color-border-card: oklch(0.40 0.08 180);  /* Teal card border */
+
+	/* Interactive states */
+	--color-hover: oklch(0.25 0.02 250);
+	--color-active: oklch(0.20 0.02 250);
+	--color-disabled: oklch(0.25 0.01 250);
+
+	/* Danger/destructive */
+	--color-danger: oklch(0.50 0.15 25);
+	--color-danger-hover: oklch(0.55 0.18 25);
+
+	/* Success */
+	--color-success: oklch(0.55 0.12 145);
+
+	/* ═══════════════════════════════════════════════════════════════════════════
+	   LEGACY COMPATIBILITY - map old variables to new
+	   ═══════════════════════════════════════════════════════════════════════════ */
+
+	/* These match the old variables.css names for gradual migration */
+	--color-yellow: var(--color-gold);
+	--color-teal: oklch(0.45 0.10 170);
+	--color-lightblue: oklch(0.70 0.08 220);
+	--color-red: var(--color-health);
+	--color-bg: var(--color-bg-primary);
+	--color-text: var(--color-text-primary);
+
+	/* ═══════════════════════════════════════════════════════════════════════════
+	   SPACING & SIZING
+	   ═══════════════════════════════════════════════════════════════════════════ */
+
+	/* Card dimensions */
+	--spacing-card-width: 10rem;
+	--spacing-card-height: 17rem;
+	--spacing-card-gap: 0.5rem;
+
+	/* Border radius */
+	--radius-card: 0.75rem;
+	--radius-button: 0.5rem;
+	--radius-badge: 0.4rem;
+
+	/* ═══════════════════════════════════════════════════════════════════════════
+	   TYPOGRAPHY
+	   ═══════════════════════════════════════════════════════════════════════════ */
+
+	--font-display: Georgia, "Times New Roman", Times, serif;
+	--font-body: Georgia, "Times New Roman", Times, serif;
+	--font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+	/* ═══════════════════════════════════════════════════════════════════════════
+	   ANIMATION
+	   ═══════════════════════════════════════════════════════════════════════════ */
+
+	--ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--ease-snappy: cubic-bezier(0.4, 0, 0.2, 1);
+
+	/* Animation durations */
+	--duration-fast: 150ms;
+	--duration-normal: 250ms;
+	--duration-slow: 400ms;
+
+	/* Keyframe animations */
+	--animate-fade-in: fade-in var(--duration-normal) var(--ease-smooth);
+	--animate-scale-in: scale-in var(--duration-normal) var(--ease-bounce);
+	--animate-slide-up: slide-up var(--duration-normal) var(--ease-smooth);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   KEYFRAME DEFINITIONS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes fade-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes scale-in {
+	from { opacity: 0; transform: scale(0.95); }
+	to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-up {
+	from { opacity: 0; transform: translateY(1rem); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+	0%, 100% { box-shadow: 0 0 0.5rem var(--color-gold-dim); }
+	50% { box-shadow: 0 0 1rem var(--color-gold); }
+}
+
+@keyframes damage-flash {
+	0% { filter: brightness(1); }
+	50% { filter: brightness(1.5) saturate(1.2); }
+	100% { filter: brightness(1); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+	:root {
+		/* Map Tailwind theme vars to CSS custom properties for use in CSS files */
+		--card-width: var(--spacing-card-width);
+		--card-height: var(--spacing-card-height);
+		--easing: var(--ease-smooth);
+
+		/* Legacy color mappings */
+		--yellow: var(--color-gold);
+		--teal: var(--color-teal);
+		--lightblue: var(--color-lightblue);
+		--red: var(--color-red);
+		--bg: var(--color-bg);
+		--text: var(--color-text);
+		--text-inverse: var(--color-text-inverse);
+		--text-stroke: var(--color-text-inverse);
+	}
+
+	html {
+		color-scheme: dark;
+	}
+
+	body {
+		background-color: var(--color-bg-primary);
+		color: var(--color-text-primary);
+		font-family: var(--font-body);
+	}
+
+	/* Smooth scrolling */
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+
+	/* Better focus outlines */
+	:focus-visible {
+		outline: 2px solid var(--color-gold);
+		outline-offset: 2px;
+	}
+
+	/* Selection color */
+	::selection {
+		background-color: var(--color-gold);
+		color: var(--color-text-inverse);
+	}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITY COMPONENTS (can be @apply'd or used directly)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+	/* Glass effect for overlays */
+	.glass {
+		background: var(--color-bg-overlay);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+	}
+
+	/* Gold glow effect */
+	.glow-gold {
+		box-shadow: 0 0 1rem var(--color-gold-dim);
+	}
+
+	/* Card frame styling */
+	.card-frame {
+		border: 0.5rem ridge var(--color-border-card);
+		border-image-source: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAA7ElEQVRYhe2YMQ6DMAxFcwBGRtaeoFUv0K2qOAa36NYDVmLjMmHB0VfqEJbG3xKRvkTiAE+OnYBD2FrfDdFSAVvfDfH7vpsqQQnMMk9xmad0jWOacJ4o79fGVSgEEsPnda1qbx7a8mdifxcIJ7aKm6qHBOZxuTURQsm7i0Djc/y7fAHhYEsgTCYqD6lZRrVk1h6iAZIYoglqOg/RAflZMtwLKDZGOg+dQe0OiO60t8oyutP+/B5yF9R0QH6yTEiplgxJW+jQv30urHagJ0v22n2lSkjyEF196EjRqlRK0cowaNfmaLYfGOuyHjKsYnCffLyABLkAAAAASUVORK5CYII=);
+		border-image-repeat: repeat;
+		border-image-slice: 6 6 6 6;
+		border-image-width: 0.75rem;
+		image-rendering: pixelated;
+	}
+
+	/* Text with stroke for readability on images */
+	.text-stroke {
+		text-shadow:
+			-1px -1px 0 var(--color-text-inverse),
+			1px -1px 0 var(--color-text-inverse),
+			-1px 1px 0 var(--color-text-inverse),
+			1px 1px 0 var(--color-text-inverse);
+	}
+}

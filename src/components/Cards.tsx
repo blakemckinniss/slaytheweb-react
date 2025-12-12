@@ -47,6 +47,7 @@ function CardComponent({card, gameState, onPlay}: CardComponentProps) {
 			type="button"
 			className={cardClasses}
 			data-card-id={cardId}
+			data-card-type={card.type}
 			data-card-target={card.target}
 			tabIndex={playable ? 0 : -1}
 			onClick={handleClick}
@@ -54,19 +55,20 @@ function CardComponent({card, gameState, onPlay}: CardComponentProps) {
 			disabled={!playable}
 		>
 			<div className="Card-inner">
-				<header className="Card-header">
-					<span className="Card-energy">{card.energy}</span>
-					<h3 className="Card-name">{card.name}</h3>
-				</header>
+				{/* Energy badge - positioned top-left */}
+				<span className="Card-energy">{card.energy}</span>
+				{/* Type badge - positioned top-right */}
+				<span className="Card-type">{card.type}</span>
+				{/* Card artwork - takes ~55% of card */}
 				{card.image && (
 					<figure className="Card-media">
 						<Image src={`/images/cards/${card.image}`} alt="" width={200} height={140} />
 					</figure>
 				)}
+				{/* Name bar */}
+				<h3 className="Card-name">{card.name}</h3>
+				{/* Description text */}
 				<p className="Card-description">{card.description}</p>
-				<footer className="Card-footer">
-					<span className="Card-type">{card.type}</span>
-				</footer>
 			</div>
 		</button>
 	)

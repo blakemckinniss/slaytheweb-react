@@ -1,10 +1,10 @@
-@import "./variables.css";
+@import "./theme.css";
 @import "./fonts.css";
 @import "./typography.css";
 @import "./forms.css";
 @import "./app.css";
 @import "./overlay.css";
-@import "./card.css";
+@import "./card-tcg.css";
 @import "./healthbar.css";
 @import "./targets.css";
 @import "./fct.css";

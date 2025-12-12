@@ -1,60 +1,214 @@
+/**
+ * Health Bar Styles
+ * Dark fantasy aesthetic with metallic frame and gradient fills
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HEALTH BAR CONTAINER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .Healthbar {
 	position: relative;
-	text-align: center;
-	background: darkslategrey;
-	color: var(--text-inverse);
-	transition: box-shadow 400ms;
-	border: 3px solid;
-	border-radius: 0.5rem;
+	min-width: 5rem;
+	height: 1.75rem;
+	background: linear-gradient(
+		180deg,
+		oklch(0.15 0.01 250) 0%,
+		oklch(0.10 0.01 250) 100%
+	);
+	border-radius: 0.4rem;
+	overflow: hidden;
+
+	/* Metallic frame effect */
+	border: 2px solid oklch(0.35 0.02 250);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.05),
+		inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+		0 2px 4px rgba(0, 0, 0, 0.4);
+
+	transition:
+		box-shadow var(--duration-normal, 250ms) var(--ease-smooth),
+		border-color var(--duration-normal, 250ms) var(--ease-smooth);
 }
-.Healthbar--hasBlock .Healthbar-blockBar {
-	background: #afafff;
+
+/* Glow when taking damage */
+.Healthbar.is-damaged {
+	border-color: var(--color-health, oklch(0.55 0.15 25));
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.05),
+		inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+		0 0 0.75rem var(--color-health, oklch(0.55 0.15 25));
+	animation: damage-pulse 300ms ease-out;
 }
-.Healthbar-label {
-	position: relative;
-	z-index: 1;
-	margin: 0.4em 0;
-	font-weight: bold;
-	color: var(--text);
-	text-shadow:
-		var(--text-stroke) 1px 0px 0px,
-		var(--text-stroke) 0.540302px 0.841471px 0px,
-		var(--text-stroke) -0.416147px 0.909297px 0px,
-		var(--text-stroke) -0.989993px 0.14112px 0px,
-		var(--text-stroke) -0.653644px -0.756803px 0px,
-		var(--text-stroke) 0.283662px -0.958924px 0px,
-		var(--text-stroke) 0.96017px -0.279416px 0px,
-		1px 1px 2px var(--text-inverse);
-	/* text-shadow: */
-	/* 2px 2px 0 hsla(0, 0%, 10%, 0.8), */
-	/* 2px 2px 0 hsla(0, 0%, 10%, 0.8), */
-	/* 2px 2px 0 hsla(0, 0%, 10%, 0.8), */
-	/* 2px 2px 0 hsla(0, 0%, 10%, 0.8); */
-	/* -webkit-text-stroke: 1px var(--yellow); */
+
+@keyframes damage-pulse {
+	0% { filter: brightness(1.5) saturate(1.3); }
+	100% { filter: brightness(1) saturate(1); }
 }
-.Healthbar-label span {
-	display: inline-block;
-	transform: scale(1.2);
+
+/* Glow when healing */
+.Healthbar.is-healing {
+	border-color: var(--color-poison, oklch(0.50 0.15 145));
+	box-shadow:
+		0 0 0.75rem var(--color-poison, oklch(0.50 0.15 145));
 }
-@media (min-width: 800px) {
-	.Healthbar-label span {
-		transform: scale(1.5);
-	}
-}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HEALTH BAR FILL
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 .Healthbar-bar {
 	position: absolute;
 	left: 0;
 	top: 0;
+	height: 100%;
 	width: 0%;
 	max-width: 100%;
-	height: 100%;
-	background: var(--yellow);
+
+	/* Health gradient - darker at edges */
+	background: linear-gradient(
+		180deg,
+		var(--color-health-full, oklch(0.60 0.12 25)) 0%,
+		var(--color-health, oklch(0.55 0.15 25)) 50%,
+		var(--color-health-low, oklch(0.45 0.18 25)) 100%
+	);
+
+	/* Inner shine */
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
 	transition:
-		width 600ms var(--easing),
-		background 300ms var(--easing);
-	border-radius: 0.5rem;
-	font-size: 1.25rem;
-	line-height: 1.8;
-	font-weight: bold;
-	text-shadow: 1px 1px 0 hsla(0, 0%, 95%, 0.8);
+		width 600ms var(--ease-smooth),
+		background 300ms var(--ease-smooth);
+}
+
+/* Low health warning - more saturated red */
+.Healthbar[data-health-low="true"] .Healthbar-bar {
+	background: linear-gradient(
+		180deg,
+		oklch(0.50 0.20 25) 0%,
+		oklch(0.45 0.22 25) 50%,
+		oklch(0.35 0.20 25) 100%
+	);
+	animation: low-health-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes low-health-pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.7; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BLOCK BAR (overlay on health)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.Healthbar-blockBar {
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 100%;
+	width: 0%;
+	max-width: 100%;
+	opacity: 0;
+
+	/* Steel blue with pattern */
+	background:
+		repeating-linear-gradient(
+			45deg,
+			transparent,
+			transparent 3px,
+			rgba(255, 255, 255, 0.1) 3px,
+			rgba(255, 255, 255, 0.1) 6px
+		),
+		linear-gradient(
+			180deg,
+			var(--color-block-bright, oklch(0.65 0.10 250)) 0%,
+			var(--color-block, oklch(0.55 0.08 250)) 100%
+		);
+
+	transition:
+		width 400ms var(--ease-smooth),
+		opacity 200ms var(--ease-smooth);
+}
+
+.Healthbar--hasBlock .Healthbar-blockBar {
+	opacity: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HEALTH LABEL (HP text)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.Healthbar-label {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	margin: 0;
+	padding: 0 0.5rem;
+
+	font-family: var(--font-ui);
+	font-size: 0.85rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	color: var(--color-text-primary, #eee);
+
+	/* Strong text shadow for readability */
+	text-shadow:
+		0 1px 2px rgba(0, 0, 0, 0.8),
+		0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.Healthbar-label span {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25em;
+}
+
+/* Block icon indicator */
+.Healthbar-label .block-indicator {
+	color: var(--color-block-bright, oklch(0.65 0.10 250));
+	font-size: 0.9em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PLAYER HEALTH BAR (larger variant)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.Player .Healthbar {
+	min-width: 8rem;
+	height: 2rem;
+}
+
+.Player .Healthbar-label {
+	font-size: 1rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MONSTER HEALTH BAR (smaller variant)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.Monster .Healthbar {
+	min-width: 4rem;
+	height: 1.5rem;
+}
+
+.Monster .Healthbar-label {
+	font-size: 0.75rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 800px) {
+	.Healthbar-label span {
+		font-size: 1.1em;
+	}
+
+	.Player .Healthbar {
+		min-width: 10rem;
+		height: 2.25rem;
+	}
 }

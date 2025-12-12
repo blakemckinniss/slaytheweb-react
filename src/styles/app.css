@@ -6,12 +6,12 @@
 
 html {
 	min-height: 100%;
-	background-color: var(--bg);
+	background-color: var(--color-bg-primary, var(--bg));
 	background-attachment: fixed;
 	background-position: 50%;
 	background-size: cover;
 	background-repeat: no-repeat;
-	color: var(--text);
+	color: var(--color-text-primary, var(--text));
 	cursor: url(/images/cursors/default.png), auto;
 }
 
@@ -153,6 +153,7 @@ tbody {
 	gap: 0;
 }
 
+/* Energy Badge - diamond shape for player energy */
 .EnergyBadge {
 	position: relative;
 	z-index: 1;
@@ -162,28 +163,40 @@ tbody {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	border: 3px solid hsla(0, 0%, 0%, 0.8);
-	/*transform: rotate3d(5, 15, 3, -20deg);*/
+	border: 3px solid rgba(0, 0, 0, 0.8);
 	transform: rotate(45deg);
-	background-color: var(--teal);
+	background: linear-gradient(
+		135deg,
+		var(--color-energy-bright, oklch(0.60 0.12 180)) 0%,
+		var(--color-energy, oklch(0.50 0.10 180)) 100%
+	);
 	text-shadow:
 		2px 2px 0 #000,
 		-1px -1px 0 #000,
 		1px -1px 0 #000,
 		-1px 1px 0 #000,
 		1px 1px 0 #000;
-	box-shadow: 0 0 0.1em var(--lightblue);
+	box-shadow:
+		0 0 0.5rem var(--color-energy, oklch(0.50 0.10 180)),
+		inset 0 1px 0 rgba(255, 255, 255, 0.2);
 	margin-left: 1rem;
-	transition: background 700ms;
+	transition: background 400ms var(--ease-smooth), box-shadow 400ms var(--ease-smooth);
 	user-select: none;
 	-webkit-user-select: none;
 }
+
 .EnergyBadge > span {
 	transform: rotate(-45deg);
 	font-feature-settings: "onum" on;
 }
+
 .no-energy .EnergyBadge {
-	background: #272d2b;
+	background: linear-gradient(
+		135deg,
+		oklch(0.25 0.02 250) 0%,
+		oklch(0.18 0.01 250) 100%
+	);
+	box-shadow: none;
 }
 
 @keyframes pulse {

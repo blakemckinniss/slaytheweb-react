@@ -121,7 +121,10 @@
 .Overlay--middle .Overlay-bg {
 	display: block;
 	transform: translateX(0);
-	background: hsla(0, 0%, 0%, 0.7);
+	/* Frosted glass effect */
+	background: var(--color-bg-overlay, rgba(10, 12, 15, 0.85));
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
 }
 
 /* Inside overlays cards are allowed to wrap */
