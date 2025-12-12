@@ -125,10 +125,6 @@ See [sounds.ts](src/lib/sounds.ts) using the Web Audio API.
   - ?iddqd: God mode
   - Game state can be saved to URL hash
 
-## Backend
-
-The backend module in `game/backend.ts` provides optional run state persistence. Configure your own backend API endpoint in the `apiUrl` constant.
-
 ## Footnotes
 
 In the beginning I made this diagram of how the game works. It's probably outdated now but keeping it here for reference: https://kinopio.club/slay-the-web-Dh3xUjjHbol7RbCuqZQDn.
