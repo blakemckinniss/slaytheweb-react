@@ -2,21 +2,28 @@
 
 import {type KeyboardEvent, useCallback, useEffect, useRef, useState} from 'react'
 import type {Game} from '@/game'
-import {createNewGame, getCurrRoom, initGame, isCurrRoomCompleted, isDungeonCompleted} from '@/game'
+import {
+	createNewGame,
+	getCurrRoom,
+	initGame,
+	isCurrRoomCompleted,
+	isDungeonCompleted,
+	isDungeonDeckComplete,
+} from '@/game'
 import type {FutureAction} from '@/game/action-manager'
 import gsap, {Flip} from '@/lib/animations'
 import enableDragDrop from '@/lib/dragdrop'
 import * as sounds from '@/lib/sounds'
-import type {Card, State} from '@/types'
+import type {Card, Room, State} from '@/types'
 import {CampfireRoom} from './CampfireRoom'
 import {Cards} from './Cards'
 import {Console} from './Console'
 import {DungeonStats} from './DungeonStats'
 import {Menu} from './Menu'
 import {Overlay, OverlayWithButton} from './Overlays'
+import {PathChoice} from './PathChoice'
 import {Monster, Player} from './Player'
 import {SlayMap} from './SlayMap'
-import {StartRoom} from './StartRoom'
 import {VictoryRoom} from './VictoryRoom'
 
 interface SelectedDeck {
@@ -66,10 +73,21 @@ export function GameScreen({selectedDeck, onWin, onLose}: GameScreenProps) {
 
 			const isDebug = urlParams.has('debug')
 			setDebugMode(isDebug)
-			if (isDebug) {
-				setFreeMapNav(true)
-				const roomIndex = game.state.dungeon?.graph[1].findIndex((r) => r.room) ?? 0
-				game.enqueue({type: 'move', move: {y: 1, x: roomIndex}})
+
+			// Use legacy map mode if ?map is in URL, otherwise use dungeon deck
+			const useLegacyMap = urlParams.has('map')
+			if (useLegacyMap) {
+				if (isDebug) {
+					setFreeMapNav(true)
+					const roomIndex = game.state.dungeon?.graph[1].findIndex((r) => r.room) ?? 0
+					game.enqueue({type: 'move', move: {y: 1, x: roomIndex}})
+					game.dequeue()
+				}
+			} else {
+				// Initialize dungeon deck and draw first choices
+				game.enqueue({type: 'initDungeonDeck'})
+				game.dequeue()
+				game.enqueue({type: 'drawRoomChoices'})
 				game.dequeue()
 			}
 
@@ -234,10 +252,40 @@ export function GameScreen({selectedDeck, onWin, onLose}: GameScreenProps) {
 			gameRef.current.enqueue({type: 'makeCampfireChoice', choice, reward})
 			update()
 			update()
-			toggleOverlay('#Map')
+			// If using dungeon deck, draw next choices; otherwise show map
+			if (gameRef.current.state.dungeonDeck) {
+				gameRef.current.enqueue({type: 'clearCurrentRoom'})
+				gameRef.current.dequeue()
+				gameRef.current.enqueue({type: 'drawRoomChoices'})
+				update()
+			} else {
+				toggleOverlay('#Map')
+			}
 		},
 		[update, toggleOverlay],
 	)
+
+	const handleSelectRoom = useCallback(
+		(cardId: string) => {
+			if (!gameRef.current) return
+			gameRef.current.enqueue({type: 'selectRoom', cardId})
+			update()
+		},
+		[update],
+	)
+
+	const handleContinueAfterVictory = useCallback(() => {
+		if (!gameRef.current) return
+		// If using dungeon deck, draw next choices; otherwise show map
+		if (gameRef.current.state.dungeonDeck) {
+			gameRef.current.enqueue({type: 'clearCurrentRoom'})
+			gameRef.current.dequeue()
+			gameRef.current.enqueue({type: 'drawRoomChoices'})
+			update()
+		} else {
+			toggleOverlay('#Map')
+		}
+	}, [update, toggleOverlay])
 
 	const handleShortcuts = useCallback(
 		(event: KeyboardEvent) => {
@@ -295,23 +343,32 @@ export function GameScreen({selectedDeck, onWin, onLose}: GameScreenProps) {
 		[update],
 	)
 
-	if (!state?.player || !state.dungeon) return null
+	// Support both legacy dungeon and new dungeonDeck modes
+	const useDungeonDeck = Boolean(state?.dungeonDeck)
+	if (!state?.player || (!state.dungeon && !state.dungeonDeck)) return null
 
-	const room = getCurrRoom(state)
-	const showCombat = room.type === 'monster'
+	// Get current room from either system
+	const dungeonDeckRoom = state.dungeonDeck?.selectedRoom?.room
+	const room: Room | null = useDungeonDeck ? (dungeonDeckRoom ?? null) : getCurrRoom(state)
+
+	// Determine what to show
+	const showPathChoice = useDungeonDeck && state.dungeonDeck?.currentChoices.length && !dungeonDeckRoom
+	const showCombat = room?.type === 'monster' || room?.type === 'elite' || room?.type === 'boss'
 	const isDead = state.player.currentHealth < 1
-	const didWin = isCurrRoomCompleted(state)
-	const didWinEntireGame = isDungeonCompleted(state)
+	const didWin = room ? isCurrRoomCompleted(state) : false
+	const didWinEntireGame = useDungeonDeck ? isDungeonDeckComplete(state) : isDungeonCompleted(state)
+	const floorIndex = useDungeonDeck ? (state.dungeonDeck?.floor ?? 0) : (state.dungeon?.y ?? 0)
 
 	return (
 		<div className="App" onKeyDown={handleShortcuts} ref={containerRef}>
-			<figure className="App-background" data-room-index={state.dungeon.y} />
+			<figure className="App-background" data-room-index={floorIndex} />
 
 			{isDead && (
 				<Overlay middle>
 					<div className="Container">
 						<h1 style={{textAlign: 'center'}}>You are dead</h1>
-						<DungeonStats dungeon={state.dungeon} />
+						{state.dungeon && <DungeonStats dungeon={state.dungeon} />}
+						{state.dungeonDeck && <p style={{textAlign: 'center'}}>Floor {state.dungeonDeck.floor}</p>}
 						<button type="button" className="Button" onClick={onLose}>
 							Try again?
 						</button>
@@ -323,7 +380,8 @@ export function GameScreen({selectedDeck, onWin, onLose}: GameScreenProps) {
 				<Overlay middle>
 					<div className="Container Container--center">
 						<h1 style={{textAlign: 'center'}}>You won!</h1>
-						<DungeonStats dungeon={state.dungeon} />
+						{state.dungeon && <DungeonStats dungeon={state.dungeon} />}
+						{state.dungeonDeck && <p style={{textAlign: 'center'}}>Completed in {state.dungeonDeck.floor} floors</p>}
 						<p style={{textAlign: 'center'}}>
 							<button type="button" className="Button" onClick={onWin}>
 								Continue
@@ -333,29 +391,47 @@ export function GameScreen({selectedDeck, onWin, onLose}: GameScreenProps) {
 				</Overlay>
 			)}
 
-			{room.type === 'start' && (
+			{/* PathChoice: CYOA room selection (replaces StartRoom and map navigation) */}
+			{showPathChoice && state.dungeonDeck && (
 				<Overlay middle>
-					<StartRoom onContinue={() => toggleOverlay('#Map')} />
+					<PathChoice dungeonDeck={state.dungeonDeck} onSelectRoom={handleSelectRoom} />
 				</Overlay>
 			)}
 
-			{room.type === 'campfire' && (
+			{/* Legacy StartRoom (only for map mode) */}
+			{!useDungeonDeck && room?.type === 'start' && (
 				<Overlay middle>
-					<CampfireRoom gameState={state} onChoose={handleCampfireChoice} onContinue={() => toggleOverlay('#Map')} />
+					<div className="StartRoom">
+						<h2>👣 The Journey Begins</h2>
+						<p>You stand at the entrance of the dungeon. Prepare yourself for battle.</p>
+						<button type="button" className="Button primary" onClick={() => toggleOverlay('#Map')}>
+							Enter the Dungeon →
+						</button>
+					</div>
 				</Overlay>
 			)}
 
-			{!didWinEntireGame && didWin && room.type === 'monster' && (
+			{room?.type === 'campfire' && (
 				<Overlay middle>
-					<VictoryRoom
+					<CampfireRoom
 						gameState={state}
-						onSelectCard={(card) => handlePlayerReward('addCard', card)}
-						onContinue={() => toggleOverlay('#Map')}
+						onChoose={handleCampfireChoice}
+						onContinue={useDungeonDeck ? handleContinueAfterVictory : () => toggleOverlay('#Map')}
 					/>
 				</Overlay>
 			)}
 
-			{showCombat && (
+			{!didWinEntireGame && didWin && showCombat && (
+				<Overlay middle>
+					<VictoryRoom
+						gameState={state}
+						onSelectCard={(card) => handlePlayerReward('addCard', card)}
+						onContinue={handleContinueAfterVictory}
+					/>
+				</Overlay>
+			)}
+
+			{showCombat && room && (
 				<>
 					<div className="Targets Split">
 						<div className="Targets-group">
@@ -404,21 +480,24 @@ export function GameScreen({selectedDeck, onWin, onLose}: GameScreenProps) {
 				</div>
 			</OverlayWithButton>
 
-			<OverlayWithButton id="Map" position="topright">
-				<button onClick={() => toggleOverlay('#Map')}>
-					<u>M</u>ap
-				</button>
-				<div className="Overlay-content">
-					<SlayMap
-						dungeon={state.dungeon}
-						x={state.dungeon.x}
-						y={state.dungeon.y}
-						debug={debugMode}
-						freeNavigation={freeMapNav}
-						onSelect={handleMapMove}
-					/>
-				</div>
-			</OverlayWithButton>
+			{/* Map overlay - only for legacy dungeon mode */}
+			{!useDungeonDeck && state.dungeon && (
+				<OverlayWithButton id="Map" position="topright">
+					<button onClick={() => toggleOverlay('#Map')}>
+						<u>M</u>ap
+					</button>
+					<div className="Overlay-content">
+						<SlayMap
+							dungeon={state.dungeon}
+							x={state.dungeon.x}
+							y={state.dungeon.y}
+							debug={debugMode}
+							freeNavigation={freeMapNav}
+							onSelect={handleMapMove}
+						/>
+					</div>
+				</OverlayWithButton>
+			)}
 
 			<OverlayWithButton id="Deck" position="topright2">
 				<button

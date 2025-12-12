@@ -1,8 +1,14 @@
 import {produce} from 'immer'
-import type {Card, CardAction, Dungeon, Position, Powers, State} from '@/types'
+import type {Card, CardAction, Dungeon, DungeonDeck, Position, Powers, State} from '@/types'
 import {clamp, shuffle} from '@/utils'
 import {CardTargets, createCard} from './cards'
 import {conditionsAreValid} from './conditions'
+import {
+	clearSelectedRoom,
+	createDungeonDeck,
+	drawRoomChoices as drawDungeonRoomChoices,
+	selectRoomCard,
+} from './dungeon-deck'
 import powers from './powers'
 import {getCurrRoom, getRoomTargets, isDungeonCompleted} from './utils-state'
 
@@ -584,6 +590,69 @@ function setDidCheat(state: State): State {
 	})
 }
 
+// ============================================================================
+// Dungeon Deck Actions (CYOA system)
+// ============================================================================
+
+/**
+ * Initializes a new dungeon deck for the run.
+ */
+function initDungeonDeck(state: State, options?: {totalFloors?: number}): State {
+	const dungeonDeck = createDungeonDeck(options?.totalFloors)
+	return produce(state, (draft) => {
+		draft.dungeonDeck = dungeonDeck
+	})
+}
+
+/**
+ * Draws room cards for the player to choose from.
+ */
+function drawRoomChoices(state: State): State {
+	if (!state.dungeonDeck) return state
+	const updatedDeck = drawDungeonRoomChoices(state.dungeonDeck)
+	return produce(state, (draft) => {
+		draft.dungeonDeck = updatedDeck
+	})
+}
+
+/**
+ * Selects a room card and enters it.
+ */
+function selectRoom(state: State, {cardId}: {cardId: string}): State {
+	if (!state.dungeonDeck) return state
+	const updatedDeck = selectRoomCard(state.dungeonDeck, cardId)
+	let nextState = produce(state, (draft) => {
+		draft.dungeonDeck = updatedDeck
+	})
+	// Reset player state for new room
+	nextState = endEncounter(nextState)
+	return produce(nextState, (draft) => {
+		draft.player.powers = {}
+		draft.player.currentEnergy = 3
+		draft.player.block = 0
+	})
+}
+
+/**
+ * Clears the current room after completion, preparing for next choice.
+ */
+function clearCurrentRoom(state: State): State {
+	if (!state.dungeonDeck) return state
+	const updatedDeck = clearSelectedRoom(state.dungeonDeck)
+	return produce(state, (draft) => {
+		draft.dungeonDeck = updatedDeck
+	})
+}
+
+/**
+ * Gets whether the dungeon deck run is complete (boss defeated).
+ */
+function isDungeonDeckComplete(state: State): boolean {
+	if (!state.dungeonDeck) return false
+	const {dungeonDeck} = state
+	return dungeonDeck.bossRevealed && dungeonDeck.selectedRoom === null && dungeonDeck.floor > dungeonDeck.totalFloors
+}
+
 const allActions = {
 	addCardToDeck,
 	addCardToHand,
@@ -592,6 +661,7 @@ const allActions = {
 	addRegenEqualToAllDamage,
 	addStarterDeck,
 	applyCardPowers,
+	clearCurrentRoom,
 	createNewState,
 	dealDamageEqualToBlock,
 	dealDamageEqualToVulnerable,
@@ -599,14 +669,18 @@ const allActions = {
 	discardCard,
 	discardHand,
 	drawCards,
+	drawRoomChoices,
+	endEncounter,
 	endTurn,
 	iddqd,
+	initDungeonDeck,
 	makeCampfireChoice,
 	move,
 	playCard,
 	removeCard,
 	removeHealth,
 	removePlayerDebuffs,
+	selectRoom,
 	setDeck,
 	setDidCheat,
 	setDungeon,
@@ -614,7 +688,7 @@ const allActions = {
 	setPower,
 	takeMonsterTurn,
 	upgradeCard,
-	endEncounter,
 }
 
+export {isDungeonDeckComplete}
 export default allActions

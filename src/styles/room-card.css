@@ -1,0 +1,122 @@
+/* Room Card - CYOA style encounter selection */
+
+.RoomCards {
+	display: flex;
+	flex-flow: row wrap;
+	justify-content: center;
+	gap: 1rem;
+	min-height: 14rem;
+}
+
+.RoomCard {
+	position: relative;
+	display: flex;
+	width: 10rem;
+	height: 14rem;
+	padding: 0;
+	background: none;
+	border: 0.4rem ridge var(--teal);
+	border-image-source: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkCAYAAADhAJiYAAAA7ElEQVRYhe2YMQ6DMAxFcwBGRtaeoFUv0K2qOAa36NYDVmLjMmHB0VfqEJbG3xKRvkTiAE+OnYBD2FrfDdFSAVvfDfH7vpsqQQnMMk9xmad0jWOacJ4o79fGVSgEEsPnda1qbx7a8mdifxcIJ7aKm6qHBOZxuTURQsm7i0Djc/y7fAHhYEsgTCYqD6lZRrVk1h6iAZIYoglqOg/RAflZMtwLKDZGOg+dQe0OiO60t8oyutP+/B5yF9R0QH6yTEiplgxJW+jQv30urHagJ0v22n2lSkjyEF196EjRqlRK0cowaNfmaLYfGOuyHjKsYnCffLyABLkAAAAASUVORK5CYII=);
+	border-image-repeat: repeat;
+	border-image-slice: 6 6 6 6;
+	border-image-width: 0.6rem;
+	image-rendering: pixelated;
+	cursor: pointer;
+	transition:
+		transform 0.2s var(--easing),
+		box-shadow 0.2s var(--easing);
+}
+
+.RoomCard:hover {
+	transform: translateY(-0.3rem) scale(1.02);
+}
+
+.RoomCard.is-selected {
+	transform: translateY(-0.5rem) scale(1.05);
+	box-shadow: 0 0 1.5rem var(--yellow);
+	border-color: var(--yellow);
+}
+
+.RoomCard-inner {
+	width: 100%;
+	flex: 1;
+	display: flex;
+	flex-flow: column nowrap;
+	align-items: center;
+	background: #2a3335;
+	color: var(--text);
+	text-align: center;
+	padding: 0.5rem;
+}
+
+.RoomCard-icon {
+	font-size: 3rem;
+	line-height: 1;
+	margin-top: 0.5rem;
+}
+
+.RoomCard-type {
+	margin: 0.25rem 0;
+	padding: 2px 8px 4px;
+	font-family: "heliotrope_4_caps", sans-serif;
+	font-feature-settings: "ss10";
+	font-size: 0.7rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	background: hsl(191.3, 33.3%, 18.8%);
+	border: 1px solid hsla(0, 0%, 0%, 0.2);
+	border-bottom-width: 2px;
+	border-radius: 0.4em;
+}
+
+.RoomCard-name {
+	font-size: 1rem;
+	margin: 0.5rem 0 0.25rem;
+	line-height: 1.2;
+}
+
+.RoomCard-description {
+	font-size: 0.75rem;
+	margin: 0;
+	line-height: 1.3;
+	opacity: 0.85;
+	padding: 0 0.25rem;
+}
+
+/* Room type color variants */
+.RoomCard--monster .RoomCard-type {
+	background: hsl(0deg 33% 22%);
+}
+
+.RoomCard--elite .RoomCard-type {
+	background: hsl(280deg 33% 25%);
+}
+
+.RoomCard--boss .RoomCard-type {
+	background: hsl(15deg 60% 25%);
+}
+
+.RoomCard--campfire .RoomCard-type {
+	background: hsl(35deg 50% 25%);
+}
+
+/* Boss card special styling */
+.RoomCard--boss {
+	border-color: hsl(15deg 60% 40%);
+}
+
+.RoomCard--boss .RoomCard-icon {
+	font-size: 3.5rem;
+}
+
+/* PathChoice container */
+.PathChoice {
+	margin: 1.5rem auto;
+	max-width: 50rem;
+}
+
+.PathChoice-status {
+	margin-top: 1.5rem;
+	font-size: 0.875rem;
+	opacity: 0.7;
+}

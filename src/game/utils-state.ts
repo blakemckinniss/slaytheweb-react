@@ -21,9 +21,15 @@ export function getCurrentNode(dungeon: Dungeon): MapNode {
 
 /**
  * Returns the current dungeon room from the y/x props
+ * Supports both legacy dungeon and new dungeonDeck systems.
  */
 export function getCurrRoom(state: State): Room {
-	if (!state.dungeon) throw new Error('No dungeon in state')
+	// Try dungeonDeck first (new CYOA system)
+	if (state.dungeonDeck?.selectedRoom?.room) {
+		return state.dungeonDeck.selectedRoom.room
+	}
+	// Fall back to legacy dungeon
+	if (!state.dungeon) throw new Error('No dungeon or dungeonDeck in state')
 	const node = getCurrentNode(state.dungeon)
 	if (!node.room) throw new Error('This node has no room')
 	return node.room
@@ -80,7 +86,8 @@ export function getTargetStringFromElement(el: HTMLElement): string {
  * Returns true if the room has been cleared.
  */
 export function isRoomCompleted(room: Room): boolean {
-	if (room.type === 'monster') {
+	// Combat rooms (monster, elite, boss) - all monsters must be dead
+	if (room.type === 'monster' || room.type === 'elite' || room.type === 'boss') {
 		const deadMonsters = room.monsters?.filter((m) => m.currentHealth < 1) ?? []
 		return deadMonsters.length === (room.monsters?.length ?? 0)
 	}

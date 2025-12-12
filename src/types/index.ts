@@ -158,7 +158,7 @@ export interface Room {
 }
 
 // ============================================================================
-// Dungeon / Map
+// Dungeon / Map (Legacy - kept for compatibility)
 // ============================================================================
 
 export interface MapNode {
@@ -197,6 +197,39 @@ export interface GraphOptions {
 }
 
 // ============================================================================
+// Dungeon Deck (New CYOA system)
+// ============================================================================
+
+/** A room card in the dungeon deck */
+export interface RoomCard {
+	id: string
+	type: RoomType
+	name: string
+	description: string
+	icon: string
+	/** Room data is generated when the card is selected */
+	room?: Room
+}
+
+/** The dungeon deck state */
+export interface DungeonDeck {
+	/** All room cards in the deck */
+	drawPile: RoomCard[]
+	/** Room cards that have been used */
+	discardPile: RoomCard[]
+	/** Currently presented choices */
+	currentChoices: RoomCard[]
+	/** The selected room card (becomes the current room) */
+	selectedRoom: RoomCard | null
+	/** Current floor number */
+	floor: number
+	/** Total floors until boss */
+	totalFloors: number
+	/** Whether boss has been revealed */
+	bossRevealed: boolean
+}
+
+// ============================================================================
 // Player
 // ============================================================================
 
@@ -225,6 +258,7 @@ export interface State {
 	exhaustPile: Card[]
 	player: Player
 	dungeon?: Dungeon
+	dungeonDeck?: DungeonDeck
 	didCheat: boolean
 }
 
