@@ -67,7 +67,7 @@ export function SplashScreen({onNewGame, onContinue}: SplashScreenProps) {
 		<article className="Splash Container Container--vcenter">
 			<Image className="Splash-spoder" src="/images/spoder.png" title="Oh hello" alt="" width={120} height={120} />
 			<div className="Box">
-				<h1 className="Title Splash-title">Slay the Web</h1>
+				<h1 className="Title Splash-title">Pandora</h1>
 				<ul className="Options">
 					{hasSavedGame ? (
 						<>

@@ -1,7 +1,7 @@
 import {DebugUI} from '@/components/DebugUI'
 
 export const metadata = {
-	title: 'Debug UI - Slay the Web',
+	title: 'Debug UI - Pandora',
 	description: 'Debug interface for testing game actions',
 }
 

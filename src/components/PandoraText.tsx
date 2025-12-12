@@ -9,10 +9,10 @@ import {Monster} from './Player'
 import {SlayMap} from './SlayMap'
 
 /**
- * Text-based UI for Slay the Web.
+ * Text-based UI for Pandora.
  * A simpler, form-based interface for playing the game.
  */
-export function SlayTheWebText() {
+export function PandoraText() {
 	const [state, setState] = useState<State | null>(null)
 	const gameRef = useRef<Game | null>(null)
 
@@ -75,7 +75,7 @@ export function SlayTheWebText() {
 
 	return (
 		<div className="TextMode">
-			<h1>Slay the Web (Text Mode)</h1>
+			<h1>Pandora (Text Mode)</h1>
 
 			<div>Status: {state.won ? 'Won!' : state.player.currentHealth <= 0 ? 'Lost' : 'Playing'}</div>
 			<div>Turn {state.turn}</div>

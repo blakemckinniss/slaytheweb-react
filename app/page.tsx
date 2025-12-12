@@ -1,7 +1,7 @@
 'use client'
 
-import {SlayTheWeb} from '@/components/SlayTheWeb'
+import {Pandora} from '@/components/Pandora'
 
 export default function Home() {
-	return <SlayTheWeb />
+	return <Pandora />
 }

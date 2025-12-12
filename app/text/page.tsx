@@ -1,11 +1,11 @@
-import {SlayTheWebText} from '@/components/SlayTheWebText'
+import {PandoraText} from '@/components/PandoraText'
 import '@/styles/index.css'
 
 export const metadata = {
-	title: 'Slay the Web - Text Mode',
-	description: 'A text-based interface for Slay the Web',
+	title: 'Pandora - Text Mode',
+	description: 'A text-based interface for Pandora',
 }
 
 export default function TextPage() {
-	return <SlayTheWebText />
+	return <PandoraText />
 }

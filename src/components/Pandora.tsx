@@ -12,7 +12,7 @@ interface SelectedDeck {
 	cards: string[]
 }
 
-export function SlayTheWeb() {
+export function Pandora() {
 	const [gameMode, setGameMode] = useState<GameMode>(() => {
 		if (typeof window !== 'undefined') {
 			const urlParams = new URLSearchParams(window.location.search)

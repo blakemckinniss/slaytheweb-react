@@ -1,4 +1,4 @@
-// Core game types for Slay the Web
+// Core game types for Pandora
 
 // ============================================================================
 // Enums

@@ -4,7 +4,7 @@ import {cards} from '@/content/cards'
 import '@/styles/index.css'
 
 export const metadata = {
-	title: 'Collection - Slay the Web',
+	title: 'Collection - Pandora',
 }
 
 export default function CollectionPage() {
@@ -17,7 +17,7 @@ export default function CollectionPage() {
 			</p>
 
 			<header className="Header">
-				<h1>Slay the Web</h1>
+				<h1>Pandora</h1>
 				<h2>{cards.length} Card Collection</h2>
 			</header>
 
