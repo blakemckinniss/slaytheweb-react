@@ -244,12 +244,13 @@
 	transform: none;
 }
 
-/* Active/dragging state */
+/* Active/dragging state - MUST disable transitions for smooth drag */
 .Card:active:not([disabled]),
 .Card.is-dragging {
 	cursor: grabbing;
 	transform: translateY(-0.75rem) scale(1.05) rotate(-2deg);
 	z-index: 200;
+	transition: none !important;
 }
 
 /* Upgraded card glow */
