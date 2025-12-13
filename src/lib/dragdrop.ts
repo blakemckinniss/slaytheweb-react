@@ -7,6 +7,8 @@ import * as sounds from './sounds'
 
 /** Class to add to the element we are dragging over */
 const overClass = 'is-dragOver'
+/** Class to add to the card being dragged (disables CSS transitions) */
+const draggingClass = 'is-dragging'
 
 /** Makes the card fly back into the hand */
 function animateCardToHand(draggable: Draggable): gsap.core.Tween {
@@ -38,8 +40,11 @@ export default function enableDragDrop(container: Element, afterRelease: AfterRe
 	cards.forEach((card) => {
 		Draggable.create(card, {
 			onDragStart(this: Draggable) {
+				const cardEl = this.target as HTMLElement
 				// Kill any animations trying to move this card
 				gsap.killTweensOf(this.target)
+				// Add dragging class to disable CSS transitions (they fight GSAP)
+				cardEl.classList.add(draggingClass)
 				// Reset to proper hand position
 				;(this as unknown as {startX: number}).startX = 0
 				;(this as unknown as {startY: number}).startY = 0
@@ -64,6 +69,9 @@ export default function enableDragDrop(container: Element, afterRelease: AfterRe
 
 			onRelease(this: Draggable) {
 				const cardEl = this.target as HTMLElement
+
+				// Remove dragging class (re-enables CSS transitions)
+				cardEl.classList.remove(draggingClass)
 
 				// Find the (first) DOM element we dropped the card on.
 				let targetEl: HTMLElement | undefined

@@ -244,13 +244,11 @@
 	transform: none;
 }
 
-/* Active/dragging state - MUST disable transitions for smooth drag */
-.Card:active:not([disabled]),
-.Card.is-dragging {
+/* Active state - visual feedback only (not during drag) */
+.Card:active:not([disabled]):not(.is-dragging) {
 	cursor: grabbing;
 	transform: translateY(-0.75rem) scale(1.05) rotate(-2deg);
 	z-index: 200;
-	transition: none !important;
 }
 
 /* Upgraded card glow */
@@ -381,9 +379,9 @@
 	transform: rotate(12deg);
 }
 
-/* Reset rotation on hover */
-.Hand .Card.is-playable:hover {
-	transform: translateY(-1rem) scale(1.08) rotate(0deg) !important;
+/* Reset rotation on hover (not during drag) */
+.Hand .Card.is-playable:hover:not(.is-dragging) {
+	transform: translateY(-1rem) scale(1.08) rotate(0deg);
 	margin: 0 0.5rem;
 }
 
@@ -411,4 +409,20 @@
 		--card-height: 13rem;
 		gap: 0.25rem;
 	}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DRAG STATE - MUST BE LAST TO OVERRIDE ALL OTHER CARD STYLES
+   GSAP Draggable sets inline transforms; CSS transitions fight this causing stutter
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.Card.is-dragging,
+.Hand .Card.is-dragging {
+	/* Kill ALL transitions - GSAP needs direct control */
+	transition: none !important;
+	/* Let GSAP control transform completely */
+	transform: none !important;
+	/* Keep above everything */
+	z-index: 200 !important;
+	cursor: grabbing !important;
 }
