@@ -418,10 +418,8 @@
 
 .Card.is-dragging,
 .Hand .Card.is-dragging {
-	/* Kill ALL transitions - GSAP needs direct control */
+	/* Kill ALL transitions - GSAP needs direct control of transform */
 	transition: none !important;
-	/* Let GSAP control transform completely */
-	transform: none !important;
 	/* Keep above everything */
 	z-index: 200 !important;
 	cursor: grabbing !important;
